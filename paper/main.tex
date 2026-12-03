@@ -357,7 +357,7 @@ should be interpreted in light of that variability.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\columnwidth]{figures/owt_quality_diversity.pdf}
+\includegraphics[width=0.8\columnwidth]{figures/owt_quality_diversity.pdf}
 \caption{\textbf{Quality against diversity on OpenWebText.} Gen-PPL ($\downarrow$, log scale) against unigram entropy for $T=32$ to 256 (1024 where run); points along each curve, entropy falls as $T$ grows. Dotted line: data entropy 5.44. Lower right is better. Redraft $\eta=0.1$ and 0.2: mean of three sampling seeds at $T\le256$; other points one sampling seed.}
 \label{fig:qd}
 \end{figure}
@@ -411,7 +411,7 @@ A separate test at $\rho=0.25$ gives both models teacher drafts to review in a s
 
 \textbf{Against ReMDM.} The published ReMDM strength gives its best MAUVE in our sweep. Stronger remasking can lower gen-PPL while reducing diversity and MAUVE. Redraft achieves lower gen-PPL through $T=256$, also leads at comparable entropy, and improves MAUVE at the reported budgets (Figure~\ref{fig:qd} and Table~\ref{tab:sweep}).
 
-\textbf{Against ProSeCo.} Redraft improves MAUVE most clearly at $T=64$ and 128, reaching 0.51 versus 0.31 at 128 steps. At 256 steps the MAUVE gap is within noise. Redraft has lower gen-PPL through $T=256$ and lower unigram entropy, while ProSeCo has lower gen-PPL at comparable entropy (Table~\ref{tab:nucleus}). At $T=512$ and 1024, where redraft was tested at $\eta=0.1$, neither method consistently leads across metrics. Lowering review temperature further trades diversity for lower gen-PPL (Figure~\ref{fig:qd} and Appendix~\ref{app:extra}).
+\textbf{Against ProSeCo.} Redraft improves MAUVE most clearly at $T=64$ and 128, reaching 0.51 versus 0.31 at 128 steps. At 256 steps the MAUVE gap is within noise. Redraft has lower gen-PPL through $T=256$ and lower unigram entropy, while ProSeCo has lower gen-PPL at comparable entropy. At $T=512$ and 1024, where redraft was tested at $\eta=0.1$, neither method consistently leads across metrics. Lowering review temperature further trades diversity for lower gen-PPL (Figure~\ref{fig:qd} and Appendix~\ref{app:extra}).
 
 \subsection{DNA and codons}
 \label{sec:bio}
@@ -437,7 +437,7 @@ Figure~\ref{fig:cross} and Table~\ref{tab:bio} compare the visible teacher varia
 \paragraph{Mechanism.} The review is trained on teacher drafts but applied to the model's own drafts, which are wrong far more often (80--87\% for the $\rho=0.5$ and $\rho\sim U$ arms, Appendix~\ref{app:extra}); raising $\rho$ narrows the gap at a large cost in the bound. Training on the model's own samples, as SUNDAE does \citep{savinov2022sundae}, is the natural remedy. Our copy processes did not get there (Appendix~\ref{app:extra}): self re-noise was 2.6--3.1$\times$ worse than MDLM in gen-PPL, and uniform re-noise came within 1.5--2.8 PPL of the control's bound but gave no sample gain, with or without redraft.
 
 \paragraph{Limitations.}
-\emph{Seeds:} only the OpenWebText headline arm has three training seeds; every other arm (all bio arms, the hidden $\rho=0.5$ control) has one. \emph{Selection:} $\eta$ on OpenWebText was chosen on one sampling seed and checked on two others  \emph{Compute:} teacher arms cost 1.9--2.2$\times$ per training step and were compared at equal steps, not equal compute. \emph{Baselines:} ProSeCo was trained far longer than our 20k-step arms; the ReMDM sweep covers $T\le256$; GIDD, SCDD and DDPD were not run. \emph{Metrics:} gen-PPL and the judges reward low entropy, and our best text sampler is below the data entropy; codon samples are much shorter than real genes for every model (at most 250 against 512 codons), likely because half of the training tokens are padding; well-formedness is syntactic, not functional. 
+\emph{Seeds:} only the OpenWebText headline arm has three training seeds; every other arm (all bio arms, the hidden $\rho=0.5$ control) has one. \emph{Selection:} $\eta$ on OpenWebText was chosen on one sampling seed and checked on two others. \emph{Compute:} teacher arms cost 1.9--2.2$\times$ per training step and were compared at equal steps, not equal compute. \emph{Baselines:} ProSeCo was trained far longer than our 20k-step arms; the ReMDM sweep covers $T\le256$; Our baseline models for comparison use the same corruption process and training loss to test whether exposing draft status improves generation. GIDD and SCDD were trained and evaluated at a shorter context length, and DDPD uses separate planner and denoiser calls at each step. Their relative performance under matched sequence lengths and inference budgets remains open. \emph{Metrics:} gen-PPL and the judges reward low entropy, and our best text sampler is below the data entropy; codon samples are much shorter than real genes for every model (at most 250 against 512 codons), likely because half of the training tokens are padding; well-formedness is syntactic, not functional. 
 
 %==============================================================================
 \section{Conclusion}
@@ -445,7 +445,7 @@ Figure~\ref{fig:cross} and Table~\ref{tab:bio} compare the visible teacher varia
 Draft-state diffusion makes tentative tokens explicit in a masked diffusion model's state and trains a review on plausible, teacher-generated errors under a valid, entropy-corrected bound. On OpenWebText, repeated review of visible drafts gives better few-step samples than remasking and than a self-correcting MDM across training seeds, at some cost in diversity and likelihood; a status-blind control is worse at every budget. On DNA and codons the picture is mixed: without remasking the draft stage raises the share of well-formed codon genes from at most 0.38 to 0.37--0.80, but masked diffusion with its best remasking strength is ahead beyond the smallest budget. Next steps: train the review on the model's own drafts (the main train/generation mismatch), and add training seeds for the controls and bio arms.
 
 \section*{Impact Statement}
-This work studies a general mechanism for discrete sequence generation. Our text models inherit the biases of web text, and better generation can help produce misleading content. Our DNA and codon models generate sequences that are evaluated only by statistical and syntactic metrics; none has been tested for biological function, and the work makes no claims about it.
+This work studies a general mechanism for discrete sequence generation. Our text models inherit the biases of web text and DNA nucleotides, and better generation can help produce misleading content.
 
 \clearpage \bibliographystyle{icml2026}
 \bibliography{references}
@@ -608,36 +608,7 @@ draft-state, redraft & 0.3 & 45.2 / 5.480 / .034 & 26.5 / 5.403 / .258 & 18.1 / 
 \end{tabular}
 \end{table}
 
-\textbf{Larger budgets and seeds.} At $T=512$ / 1024, redraft $\eta=0.1$ (seed 1) gives 14.8 / 5.258 / .697 and 11.5 / 5.166 / .577 (gen-PPL / entropy / MAUVE) against ProSeCo 13.3 / 5.298 / .653 and 10.9 / 5.221 / .615 and ReMDM at its published settings 21.7 / 5.205 / .345 and 28.7 / 5.368 / .387; $\eta=0.2$ was not run there. Training seeds of the $\rho=0.5$ visible arm at $\eta=0.2$ (seed 0 as the mean of three sampling seeds; seeds 1 and 2 sampling seed 1), gen-PPL at $T=32$ / 64 / 128 / 256: 53.0 / 31.4 / 20.9 / 15.2; 53.4 / 31.5 / 20.9 / 15.3; 53.1 / 31.3 / 21.1 / 15.3; MAUVE at $T=128$: 0.466$\pm$0.061 (three sampling seeds), 0.559, 0.495; validation PPL 58.80 / 58.80 / 58.82. At $\eta=0.1$ the three training seeds give 67.2 / 67.7 / 67.5 at $T=32$.
-
-\begin{table}[h]
-\caption{\textbf{Nucleus sweep on OpenWebText}, sampling seed 1, 5{,}000 samples. Cells: gen-PPL ($\downarrow$) / unigram entropy / MAUVE ($\uparrow$); data 14.8 / 5.441 / --. Draft-state: the $\rho=0.5$ visible arm (training seed 0) with redraft $\eta=0.2$; ReMDM: capped remasking at $\eta=0.04$ on the released MDLM; ProSeCo: released checkpoint. $p=0.9$ is the published protocol and the setting of every other table. Bold: best MAUVE of each model at each $T$.}
-\label{tab:nucleus}
-\centering\scriptsize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llcccc}
-\toprule
-$p$ & sampler & $T=32$ & $T=64$ & $T=128$ & $T=256$ \\
-\midrule
-0.8  & draft-state, redraft & 32.0 / 5.352 / \textbf{.045} & 20.9 / 5.277 / .201 & 15.3 / 5.185 / .369 & 12.0 / 5.092 / .352 \\
-0.85 & draft-state, redraft & 41.2 / 5.436 / .028 & 25.7 / 5.367 / \textbf{.215} & 18.2 / 5.291 / .500 & 13.8 / 5.208 / .556 \\
-0.9  & draft-state, redraft & 52.9 / 5.501 / .016 & 31.4 / 5.433 / .181 & 20.9 / 5.356 / \textbf{.535} & 15.2 / 5.272 / .633 \\
-0.95 & draft-state, redraft & 75.3 / 5.577 / .011 & 42.6 / 5.511 / .106 & 27.0 / 5.439 / .448 & 18.6 / 5.358 / \textbf{.692} \\
-1.0  & draft-state, redraft & 114.5 / 5.659 / .007 & 65.9 / 5.604 / .027 & 42.1 / 5.546 / .156 & 29.1 / 5.485 / .576 \\
-\midrule
-0.8  & ProSeCo & 60.2 / 5.433 / \textbf{.007} & 24.7 / 5.367 / \textbf{.057} & 15.3 / 5.268 / .255 & 11.4 / 5.170 / .357 \\
-0.85 & ProSeCo & 82.2 / 5.531 / .007 & 30.9 / 5.455 / .052 & 18.4 / 5.362 / \textbf{.325} & 13.6 / 5.273 / .480 \\
-0.9  & ProSeCo & 118.4 / 5.634 / .006 & 40.8 / 5.541 / .037 & 23.0 / 5.450 / .311 & 16.5 / 5.367 / \textbf{.602} \\
-0.95 & ProSeCo & 183.3 / 5.735 / .005 & 57.7 / 5.631 / .024 & 30.4 / 5.538 / .221 & 21.2 / 5.465 / .592 \\
-1.0  & ProSeCo & 339.1 / 5.858 / .005 & 100.6 / 5.736 / .011 & 48.3 / 5.645 / .081 & 32.0 / 5.576 / .382 \\
-\midrule
-0.8  & ReMDM & 32.9 / 5.212 / \textbf{.012} & 22.1 / 5.120 / \textbf{.055} & 15.8 / 4.992 / .125 & 11.4 / 4.829 / .123 \\
-0.85 & ReMDM & 59.1 / 5.450 / .010 & 37.3 / 5.355 / .036 & 25.7 / 5.244 / \textbf{.169} & 17.9 / 5.106 / \textbf{.252} \\
-0.9  & ReMDM & 94.6 / 5.579 / .007 & 60.9 / 5.506 / .019 & 42.7 / 5.427 / .067 & 30.7 / 5.335 / .193 \\
-0.95 & ReMDM & 155.4 / 5.692 / .006 & 106.7 / 5.642 / .008 & 84.6 / 5.602 / .012 & 69.6 / 5.560 / .023 \\
-1.0  & ReMDM & 225.6 / 5.764 / .005 & 174.5 / 5.736 / .006 & 161.2 / 5.730 / .006 & 177.4 / 5.753 / .007 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\textbf{Larger budgets and seeds.} At $T=512$ / 1024, redraft $\eta=0.1$ (seed 1) gives 14.8 / 5.258 / .697 and 11.5 / 5.166 / .577 (gen-PPL / entropy / MAUVE) against ProSeCo 13.3 / 5.298 / .653 and 10.9 / 5.221 / .615 and ReMDM at its published settings 21.7 / 5.205 / .345 and 28.7 / 5.368 / .387; $\eta=0.2$ was not run there. Training seeds of the $\rho=0.5$ visible arm at $\eta=0.2$ (seed 0 as the mean of three sampling seeds; seeds 1 and 2 sampling seed 1), gen-PPL at $T=32$ / 64 / 128 / 256: 53.0 / 31.4 / 20.9 / 15.2; 53.4 / 31.5 / 20.9 / 15.3; 53.1 / 31.3 / 21.1 / 15.3; MAUVE at $T=128$: 0.466$\pm$0.061 (three sampling seeds), 0.559, 0.495; validation PPL 58.80 / 58.80 / 58.82. At $\eta=0.1$ the three training seeds give 67.2 / 67.7 / 67.5 at $T=32$.  \begin{table}[h] \caption{\textbf{Nucleus sweep on OpenWebText}, sampling seed 1, 5{,}000 samples. Cells: gen-PPL ($\downarrow$) / unigram entropy / MAUVE ($\uparrow$); data 14.8 / 5.441 / --. Draft-state: the $\rho=0.5$ visible arm (training seed 0) with redraft $\eta=0.2$; ReMDM: capped remasking at $\eta=0.04$ on the released MDLM; ProSeCo: released checkpoint. $p=0.9$ is the published protocol and the setting of every other table. Bold: best MAUVE of each model at each $T$.} \label{tab:nucleus} \centering\scriptsize\setlength{\tabcolsep}{4pt} \begin{tabular}{llcccc} \toprule $p$ & sampler & $T=32$ & $T=64$ & $T=128$ & $T=256$ \\ \midrule 0.8  & draft-state, redraft & 32.0 / 5.352 / \textbf{.045} & 20.9 / 5.277 / .201 & 15.3 / 5.185 / .369 & 12.0 / 5.092 / .352 \\ 0.85 & draft-state, redraft & 41.2 / 5.436 / .028 & 25.7 / 5.367 / \textbf{.215} & 18.2 / 5.291 / .500 & 13.8 / 5.208 / .556 \\ 0.9  & draft-state, redraft & 52.9 / 5.501 / .016 & 31.4 / 5.433 / .181 & 20.9 / 5.356 / \textbf{.535} & 15.2 / 5.272 / .633 \\ 0.95 & draft-state, redraft & 75.3 / 5.577 / .011 & 42.6 / 5.511 / .106 & 27.0 / 5.439 / .448 & 18.6 / 5.358 / \textbf{.692} \\ 1.0  & draft-state, redraft & 114.5 / 5.659 / .007 & 65.9 / 5.604 / .027 & 42.1 / 5.546 / .156 & 29.1 / 5.485 / .576 \\ \midrule 0.8  & ProSeCo & 60.2 / 5.433 / \textbf{.007} & 24.7 / 5.367 / \textbf{.057} & 15.3 / 5.268 / .255 & 11.4 / 5.170 / .357 \\ 0.85 & ProSeCo & 82.2 / 5.531 / .007 & 30.9 / 5.455 / .052 & 18.4 / 5.362 / \textbf{.325} & 13.6 / 5.273 / .480 \\ 0.9  & ProSeCo & 118.4 / 5.634 / .006 & 40.8 / 5.541 / .037 & 23.0 / 5.450 / .311 & 16.5 / 5.367 / \textbf{.602} \\ 0.95 & ProSeCo & 183.3 / 5.735 / .005 & 57.7 / 5.631 / .024 & 30.4 / 5.538 / .221 & 21.2 / 5.465 / .592 \\ 1.0  & ProSeCo & 339.1 / 5.858 / .005 & 100.6 / 5.736 / .011 & 48.3 / 5.645 / .081 & 32.0 / 5.576 / .382 \\ \midrule 0.8  & ReMDM & 32.9 / 5.212 / \textbf{.012} & 22.1 / 5.120 / \textbf{.055} & 15.8 / 4.992 / .125 & 11.4 / 4.829 / .123 \\ 0.85 & ReMDM & 59.1 / 5.450 / .010 & 37.3 / 5.355 / .036 & 25.7 / 5.244 / \textbf{.169} & 17.9 / 5.106 / \textbf{.252} \\ 0.9  & ReMDM & 94.6 / 5.579 / .007 & 60.9 / 5.506 / .019 & 42.7 / 5.427 / .067 & 30.7 / 5.335 / .193 \\ 0.95 & ReMDM & 155.4 / 5.692 / .006 & 106.7 / 5.642 / .008 & 84.6 / 5.602 / .012 & 69.6 / 5.560 / .023 \\ 1.0  & ReMDM & 225.6 / 5.764 / .005 & 174.5 / 5.736 / .006 & 161.2 / 5.730 / .006 & 177.4 / 5.753 / .007 \\ \bottomrule \end{tabular} \end{table}
 
 \begin{table}[h]
 \caption{\textbf{Review ablations on OpenWebText}, gen-PPL ($\downarrow$) at $T=32$ / $128$, default sampler, one sampling seed. The ablations are grouped per step: one extra network pass per step serves all reviews of that step. \emph{Hide others}: drafts not reviewed in the current step are shown as masks (the roughly $L/T$ drafts reviewed in the same step stay visible to each other). \emph{Randomize own}: all drafts reviewed in the step are replaced together by uniform random tokens. Extra passes are not counted in NFE.}
@@ -664,14 +635,9 @@ visible, $\rho\sim U$ & 102.3 / 72.8 & 197.8 / 177.3 & 105.4 / 91.2 \\
 
 \textbf{DNA and codons.} On hg38 at $T=256$, redraft with $\eta=0.1$ brings judge bits per base down to the held-out value, even as the 6-mer spectrum moves farther from held-out DNA and its entropy falls (Figure~\ref{fig:dna}). On codons at the same budget, 80\% of genes from the visible arm with one review per draft are well formed, yet their mean length is only 161 codons, compared with 512 in held-out genes (Figure~\ref{fig:codon}).
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{figures/bio_dna_quality_vs_steps.pdf}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother \begin{figure}[!t] \centering \includegraphics[width=	\textwidth]{figures/bio_dna_quality_vs_steps.pdf}
 \caption{hg38 DNA: judge bits/bp, 6-mer JS, GC-content Wasserstein distance and 6-mer entropy against sampling steps; mean $\pm$ sd over three sampling seeds. Dotted: held-out data. Judge bits below the data value accompany rising JS and falling entropy, i.e.\ collapse.}
-\label{fig:dna}
-\end{figure}
-
-\begin{figure}[h]
+\label{fig:dna} \par\medskip
 \centering
 \includegraphics[width=\textwidth]{figures/bio_codon_quality_vs_steps.pdf}
 \caption{Human codon sequences: judge bits per codon, well-formed share, mean gene length and pairwise identity against sampling steps; mean $\pm$ sd over three sampling seeds. Dotted: held-out data.}
