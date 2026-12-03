@@ -1,0 +1,35 @@
+# MDLM on text8 -- real configuration (NOT yet run at this scale).
+# Backbone = MDLM `model=small` (12 layers, 768 wide, 12 heads, cond_dim 128).
+# Optimisation follows upstream MDLM's defaults (AdamW lr 3e-4, no weight decay,
+# 2500 warmup steps then constant, grad clip 1.0, EMA 0.9999, batch 512,
+# dropout 0.1). batch_size / max_steps are placeholders until the throughput
+# pilot; any reduced budget must be applied equally to all methods.
+model:
+  seq_len: 256
+  time_conditioning: false    # upstream default
+  backbone:
+    hidden_size: 768
+    cond_dim: 128
+    n_blocks: 12
+    n_heads: 12
+    dropout: 0.1
+out_dir: checkpoints/mdlm_text8
+seed: 0
+device: auto
+amp: true
+batch_size: 512
+max_steps: 1000000
+lr: 3.0e-4
+lr_schedule: constant         # `cosine` gives the MD4-style decay (brainstorming/07)
+warmup_steps: 2500
+weight_decay: 0.0
+betas: [0.9, 0.999]
+grad_clip: 1.0
+ema_decay: 0.9999
+random_offset: true
+log_every: 100
+eval_every: 10000
+save_every: 2000              # refresh last.pt between evaluations
+val_blocks: 2000              # evenly spaced val blocks for checkpoint selection
+eval_batch_size: 500
+final_eval_blocks: 0          # 0 = full val and test in report.json

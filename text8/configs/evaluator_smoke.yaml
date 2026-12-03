@@ -1,0 +1,24 @@
+# SMOKE RUN ONLY: tiny model, small train slice, a few hundred CPU steps.
+# Checkpoints from this config are flagged smoke=true and must not be used
+# for reported numbers.
+model:
+  n_layer: 2
+  n_head: 4
+  d_model: 128
+  dropout: 0.0
+out_dir: checkpoints/evaluator_smoke
+seed: 0
+device: auto
+amp: false
+batch_size: 32
+max_steps: 300
+lr: 1.0e-3
+warmup_steps: 30
+weight_decay: 0.0
+log_every: 50
+eval_every: 100
+val_blocks: 64
+eval_batch_size: 64
+train_chars: 2000000
+final_eval_blocks: 200
+smoke: true

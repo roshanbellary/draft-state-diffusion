@@ -1,0 +1,50 @@
+# Round-2 arm: teacher drafts, visible status, wrong-draft rate drawn per sequence, rho(x) ~ U[0, 1).
+# Identical to td_owt_teacher_visible.yaml except model.rho_dist and out_dir (a test checks this).
+# Fine-tuned from the official MDLM OpenWebText checkpoint, which is also the frozen teacher.
+#
+# The four td_owt_*.yaml files must stay identical except for model.arm,
+# model.draft_source and out_dir (tests/test_teacher_draft.py checks this).
+#
+# Round-1 settings (2026-11-18): effective batch 256, 20k steps, lr 1e-4, EMA 0.999.
+# `dataset: owt` and the checkpoint path are provided by Stream A.
+model:
+  arm: visible            # visible | hidden | mdlm
+  draft_source: teacher   # teacher | uniform
+  rho: 0.25               # unused when rho_dist = uniform_hash
+  rho_dist: uniform_hash  # each sequence has its own rate, a hash of its tokens; mean 0.5
+  partition: hash         # fully marginal bound (no I(A; d | x) gap)
+  mask_id: 50257          # upstream MDLM with GPT-2: 50257 tokens + mask
+  seq_len: 1024
+  pad_id: null
+  time_conditioning: false
+  backbone:
+    vocab_size: 50258
+    hidden_size: 768
+    cond_dim: 128
+    n_blocks: 12
+    n_heads: 12
+    dropout: 0.1
+init_from:
+  path: checkpoints/mdlm_owt_official/model.safetensors   # override with --init-from
+  use_ema: true
+teacher: null             # null = the init_from checkpoint
+dataset: owt
+data_dir: data/owt
+select_best: false        # final.pt = EMA weights at the last step, no selection
+out_dir: checkpoints/td_owt_r2_teacher_visible_rho_mixed
+seed: 0
+device: auto
+amp: true
+batch_size: 64            # micro-batch; effective batch = batch_size * grad_accum = 256
+grad_accum: 4
+max_steps: 20000          # round 1; constant schedule, so the run can be extended by resuming
+lr: 1.0e-4
+warmup_steps: 500
+ema_decay: 0.999          # 0.9999 would leave the EMA dominated by the initial weights over 20k steps
+grad_clip: 1.0
+log_every: 100
+eval_every: 2000
+save_every: 500
+val_blocks: 512           # fixed, evenly spaced validation blocks for the monitor
+eval_batch_size: 64
+final_eval_blocks: 4096   # fixed, evenly spaced validation blocks for the final report

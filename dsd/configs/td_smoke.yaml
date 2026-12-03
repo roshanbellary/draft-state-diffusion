@@ -1,0 +1,38 @@
+# SMOKE RUN ONLY: tiny draft-state model trained from scratch with uniform drafts on a
+# slice of prepared LM1B, CPU. Checkpoints are flagged smoke=true. For a smoke run of
+# the teacher kernel pass a small MDLM checkpoint with --init-from and set
+# model.draft_source: teacher (tests/test_teacher_draft.py does this on synthetic data).
+model:
+  arm: visible
+  draft_source: uniform
+  rho: 0.25
+  mask_id: 103            # upstream MDLM with BERT: [MASK] is inside the vocabulary
+  seq_len: 128
+  pad_id: 0
+  backbone:
+    vocab_size: 30522
+    hidden_size: 64
+    cond_dim: 32
+    n_blocks: 2
+    n_heads: 4
+    dropout: 0.0
+dataset: lm1b
+data_dir: data/lm1b
+select_best: false
+train_examples: 20000
+out_dir: checkpoints/td_smoke
+seed: 0
+device: auto
+amp: false
+batch_size: 8
+grad_accum: 2
+max_steps: 200
+lr: 1.0e-3
+warmup_steps: 20
+ema_decay: 0.99
+log_every: 50
+eval_every: 100
+val_blocks: 64
+eval_batch_size: 64
+final_eval_blocks: 256
+smoke: true

@@ -1,0 +1,32 @@
+# SMOKE RUN ONLY: tiny model, small slice of prepared LM1B (or the synthetic data the
+# tests build), CPU. Checkpoints are flagged smoke=true. Uses the spiked kernel.
+model:
+  num_classes: 30522
+  draft_correct_prob: 0.5
+  seq_len: 128
+  pad_id: 0
+  backbone:
+    hidden_size: 64
+    cond_dim: 32
+    n_blocks: 2
+    n_heads: 4
+    dropout: 0.0
+dataset: lm1b
+data_dir: data/lm1b
+select_best: false
+train_examples: 20000
+out_dir: checkpoints/draft_lm1b_smoke
+seed: 0
+device: auto
+amp: false
+batch_size: 16
+max_steps: 200
+lr: 1.0e-3
+warmup_steps: 20
+ema_decay: 0.99
+log_every: 50
+eval_every: 100
+val_blocks: 64
+eval_batch_size: 64
+final_eval_blocks: 256
+smoke: true

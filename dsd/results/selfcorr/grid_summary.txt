@@ -1,0 +1,7 @@
+STAGE main exit 0 7850s
+STAGE ablate exit 0 665s
+STAGE blocksize exit 0 3652s
+STAGE baselines exit 0 1449s
+GRID DONE 13617s Tue Dec  1 00:06:11 UTC 2026
+
+[status=completed exit=0 pid=55949d82-959b-534d-ad7b-95557242a8f3.mk-output-256000.mk-check-9ffc1119]

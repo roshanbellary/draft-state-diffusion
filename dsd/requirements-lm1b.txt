@@ -1,0 +1,8 @@
+# Extra packages for the LM1B draft-state experiment, on top of ../text8/requirements.txt
+# (torch>=2.7, numpy, pyyaml, pytest):
+#   ../text8/.venv/bin/pip install -r requirements-lm1b.txt
+transformers>=4.40     # bert-base-uncased tokenizer; GPT-2 Large for gen-PPL
+tokenizers
+huggingface_hub
+pyarrow                # only for --source parquet
+wandb                  # optional experiment tracking (dsd/tracking.py); unused unless WANDB_PROJECT is set

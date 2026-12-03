@@ -1,0 +1,35 @@
+# CPU SANITY RUN (branch copy-draft-noise): copy process, re-noise rate g = 0.5, on text8.
+# Tiny model; flagged smoke=true, not for reported numbers. Compare with mdlm_text8_sanity.yaml.
+model:
+  num_classes: 27
+  process: copy
+  renoise_rate: 0.5
+  seq_len: 256
+  pad_id: null
+  backbone:
+    vocab_size: 55
+    out_dim: 27
+    hidden_size: 128
+    cond_dim: 32
+    n_blocks: 2
+    n_heads: 4
+    dropout: 0.0
+dataset: text8
+data_dir: ../text8/data
+out_dir: checkpoints/copy_text8_g0.5
+seed: 0
+device: auto
+amp: false
+batch_size: 32
+max_steps: 1000
+lr: 1.0e-3
+warmup_steps: 100
+ema_decay: 0.99
+log_every: 50
+eval_every: 250
+val_blocks: 64
+train_chars: 2000000
+smoke: true
+eval_batch_size: 64
+final_eval_blocks: 1000
+select_best: false

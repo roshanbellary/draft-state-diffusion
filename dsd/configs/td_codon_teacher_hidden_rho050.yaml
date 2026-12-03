@@ -1,0 +1,47 @@
+# Stage 2 of the codon experiment (branch bio-modalities), arm: teacher_hidden_rho050.
+# Fine-tuned from the stage-1 MDLM (checkpoints/mdlm_codon/best.pt, EMA), which is also the frozen
+# teacher. The three td_codon_*.yaml must stay identical except model.arm and out_dir (a test checks
+# this): mdlm_control = plain MDLM continued for the same steps; teacher_visible_rho050 = the OWT
+# winner (teacher drafts, visible tag, rho = 0.5); teacher_hidden_rho050 = its draft-tag control.
+model:
+  arm: hidden
+  draft_source: teacher   # unused by arm = mdlm
+  rho: 0.5
+  rho_dist: fixed
+  partition: hash
+  mask_id: 67
+  seq_len: 1024
+  pad_id: null            # every position is scored (codons: padding encodes gene length)
+  time_conditioning: false
+  backbone:
+    vocab_size: 68
+    out_dim: 68
+    hidden_size: 384
+    cond_dim: 128
+    n_blocks: 6
+    n_heads: 6
+    dropout: 0.1
+init_from:
+  path: checkpoints/mdlm_codon/best.pt
+  use_ema: true
+teacher: null             # null = the init_from checkpoint
+dataset: codon
+data_dir: data/codon
+select_best: false        # final.pt = EMA weights at the last step, as on OWT
+out_dir: checkpoints/td_codon_teacher_hidden_rho050
+seed: 0
+device: auto
+amp: true
+batch_size: 64
+grad_accum: 1
+max_steps: 10000          # pilot sets this; the same for all three arms
+lr: 1.0e-4
+warmup_steps: 500
+ema_decay: 0.999
+grad_clip: 1.0
+log_every: 100
+eval_every: 500           # validation bound (EMA weights) every 500 steps
+save_every: 500
+val_blocks: 0
+eval_batch_size: 64
+final_eval_blocks: 0

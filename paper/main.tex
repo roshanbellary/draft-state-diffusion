@@ -1,0 +1,681 @@
+\documentclass[10pt]{article}
+
+\usepackage{icml2026} % anonymous review mode
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{graphicx,subcaption}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{url}
+\usepackage{hyperref}
+\Urlmuskip=0mu plus 1mu
+\hypersetup{hidelinks}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\Hent}{\mathrm{H}}
+\newcommand{\sd}[1]{{\scriptsize$\pm$#1}}
+\newtheorem{proposition}{Proposition}
+
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\icmltitlerunning{Draft-State Diffusion}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Draft-State Diffusion: Visible Tentative Tokens\\for Discrete Sequence Generation}
+\begin{icmlauthorlist}
+  \icmlauthor{Roshan Bellary}{anon}
+  \icmlauthor{Pedram Bayat}{anon}
+  \icmlauthor{Chang-Uk Jeong}{anon}
+  \icmlauthor{Audhav Durai}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{University of Pennsylvania, Philadelphia, PA, USA}
+\icmlcorrespondingauthor{Audhav Durai}{audhav@wharton.upenn.edu}
+
+\icmlkeywords{discrete diffusion, masked diffusion, self-correction, language modeling, genomics}
+\vskip 0.3in
+]
+
+%==============================================================================
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Masked diffusion reveals tokens in parallel, but tokens sampled together may be inconsistent, and absorbing-state models cannot revise them. Existing revision methods do not explicitly distinguish tentative from final tokens. We introduce draft-state diffusion, which tags proposed tokens as tentative and later reviews them using neighboring drafts as context. Training uses plausible teacher-generated errors under an entropy-corrected likelihood bound. An optional repeated-review sampler revisits tokens while retaining their values. On OpenWebText at 128 generation steps, repeated review achieves GPT-2 Large generative perplexity of $21.0\pm0.1$ and MAUVE of $0.51\pm0.05$ across three training seeds, compared with 42.7 and 0.07 for ReMDM at its best-MAUVE remasking strength, and 23.0 and 0.31 for ProSeCo. Visible status outperforms status-blind controls on identical corruptions, but the perplexity advantage over ProSeCo comes with lower unigram entropy; at matched entropy, ProSeCo has lower generative perplexity from 64 steps onward. Transfer to human DNA and coding sequences is mixed. Draft review improves codon well-formedness over ancestral masked diffusion, but tuned remasking wins beyond the smallest tested budget, strong repeated review collapses DNA samples, and likelihood bounds worsen across all three modalities.
+\end{abstract}
+
+%==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\paragraph{Problem.}
+We study categorical sequences, including text tokens, nucleotides, and codons. Masked diffusion models (MDMs) start from an all-mask sequence and progressively reveal tokens \citep{austin2021d3pm,sahoo2024mdlm,shi2024md4}. A denoising network predicts token values from the current context, filling multiple positions per network evaluation. Tokens filled together are sampled independently given the current state and may be inconsistent. In standard absorbing-state MDMs, revealed tokens remain fixed, preventing correction. This limitation is especially relevant with few generation steps, when more positions are filled together. We study whether revision improves sample quality at a fixed number of network evaluations, while measuring its effect on diversity.
+\paragraph{Technical gap.}
+Existing methods allow masked diffusion models to revise generated tokens. ReMDM remasks revealed positions, enabling correction without additional training but discarding their current values before predicting replacements \citep{wang2025remdm}. GIDD and SCDD permit revision through corruption processes combining masking with uniform token replacement \citep{ruette2025gidd,wang2026scdd}, while ProSeCo trains a model to correct its own generated errors \citep{schiff2026proseco}. None explicitly distinguishes tentative tokens from finalized tokens in the denoiser's input. This leaves open whether revision is more effective when the model sees both a tentative token's value and a tag marking its status revisable. We test this distinction using a status-blind control trained on identical corruptions, and compare sample quality and diversity against remasking and self-correction baselines at equal generation step budgets.
+
+\paragraph{Idea and hypotheses.}
+We extend masked diffusion with a third token state, called a \emph{draft}, between masked and final (Figure~\ref{fig:overview}). A draft contains a proposed token value and a tag marking it as revisable. During generation, the model fills a masked position with a draft, then reviews it in a later step, keeping or replacing its value before marking it final. The review can condition on neighboring drafts, including tokens proposed together. Training corrupts clean sequences with a mixture of correct tokens and plausible errors from a frozen masked-diffusion teacher that did not see the target token. An optional repeated-review sampler (\emph{redraft}) returns final tokens to the draft stage while retaining their values. We test four hypotheses: \textbf{H1}, visible draft status improves sample quality over a status-blind model trained on identical corruptions; \textbf{H2}, draft-state generation is competitive with masked diffusion and revision baselines at equal step budgets, considering quality and diversity; \textbf{H3}, plausible teacher errors produce better samples than uniform random errors; and \textbf{H4}, reviews use neighboring drafts as context.
+
+\paragraph{Evidence and contributions.}
+We evaluate on OpenWebText, human DNA, and human coding sequences. On OpenWebText, redraft achieves gen-PPL $21.0 \pm 0.1$ at 128 steps across three training seeds, compared with 42.7 for ReMDM and 23.0 for ProSeCo. This comes with lower unigram entropy than ProSeCo; at matched entropy, ProSeCo has lower gen-PPL from 64 steps onward. On codons, draft review improves well-formedness over ancestral masked diffusion, but tuned remasking performs better beyond the smallest tested budget. DNA results are close to a tie, and likelihood bounds are worse across all modalities. Our contributions are:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item \textbf{Formulation:}
+    We introduce a continuous-time three-stage process with observable drafts and a contextual corruption kernel defined by a frozen teacher. Repeated review retains token values while allowing further revision.
+
+    \item \textbf{Analysis:}
+    We derive the stage marginals, reverse rates, and a valid likelihood bound that subtracts the exact conditional entropy of the draft variable. Small-vocabulary enumeration verifies these results through 7{,}028 assertions. Redraft approximately balances stage occupancies through additional transition flux.
+
+    \item \textbf{Evidence:}
+    On OpenWebText, visible status outperforms status-blind controls with identical corruptions, teacher drafts outperform uniform drafts, and context ablations show that reviews use neighboring drafts. Repeated review improves few-step generation against competitive baselines, with quality--diversity tradeoffs.
+
+    \item \textbf{Scope:}
+    We test sampler sensitivity and transfer to DNA and codons, with three training seeds for the headline text arm and one for every other arm. Limits include mixed biological results, DNA collapse under strong redraft, worse likelihood bounds, and teacher-based training costing 1.9--2.2$\times$ as much per step as the MDM control.
+\end{itemize}
+
+\paragraph{Novelty statement.}We compare with MDLM \citep{sahoo2024mdlm}, ReMDM \citep{wang2025remdm}, and ProSeCo \citep{schiff2026proseco}. We reuse MDLM's backbone, weights, and continuous-time framework, and adapt ReMDM's capped remasking rule. Our draft state retains tentative token values during revision. Unlike ProSeCo's self-generated error training, we define teacher-generated corruption within a three-stage process, with an exact draft-entropy credit yielding a valid likelihood bound.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  stage/.style={draw, rounded corners=2pt, minimum width=1.25cm, minimum height=0.58cm, font=\small},
+  new/.style={stage, fill=orange!18, draw=orange!70!black, thick},
+  tok/.style={draw, minimum width=0.42cm, minimum height=0.42cm, inner sep=0pt, font=\small\ttfamily},
+  fin/.style={tok, thick},
+  dra/.style={tok, dashed, fill=orange!12},
+  msk/.style={tok, fill=black!12, draw=black!45},
+  lab/.style={font=\scriptsize, anchor=west}]
+\node[stage] (F) at (0,0) {$(x_i,F)$};
+\node[new] (D) at (2.75,0) {$(d_i,D)$};
+\node[stage] (M) at (5.5,0) {$M$};
+\draw[->] (F.north east) to[bend left=22]
+  node[above, font=\scriptsize]{$\frac{2}{1-t}$} (D.north west);
+\draw[->] (D.north east) to[bend left=22]
+  node[above, font=\scriptsize]{$\frac{1}{1-t}$} (M.north west);
+\draw[->] (M.south west) to[bend left=22]
+  node[below, font=\scriptsize]{propose $g_\theta$, rate $\frac{2}{t}$} (D.south east);
+\draw[->] (D.south west) to[bend left=22]
+  node[below, font=\scriptsize]{review $h_\theta$, rate $\frac{1}{t}$} (F.south east);
+\node[font=\scriptsize\itshape] at (2.75,1.02)
+  {forward corruption ($d_i\sim K_{\phi,i}$, teacher $\phi$ frozen)};
+\node[font=\scriptsize\itshape] at (2.75,-1.05)
+  {reverse generation (teacher not used)};
+
+\foreach \y/\l/\a/\ca/\b/\cb/\c/\cc/\d/\cd in {
+  -1.75/{start: all masks}/msk//msk//msk//msk/,
+  -2.27/{propose \texttt{c}, \texttt{t}}/dra/c/msk//dra/t/msk/,
+  -2.79/{review: keep \texttt{c}; propose \texttt{o}, \texttt{s}}/fin/c/dra/o/dra/t/dra/s,
+  -3.31/{review: \texttt{o}$\to$\texttt{a}, keep \texttt{t}}/fin/c/fin/a/fin/t/dra/s,
+  -3.83/{review: keep \texttt{s}; output}/fin/c/fin/a/fin/t/fin/s}{
+  \node[\a] at (0.55,\y) {\ca};
+  \node[\b] at (1.05,\y) {\cb};
+  \node[\c] at (1.55,\y) {\cc};
+  \node[\d] at (2.05,\y) {\cd};
+  \node[lab] at (2.4,\y) {\l};
+}
+\end{tikzpicture}
+\caption{\textbf{Draft-state diffusion.} \emph{Top:} stages and transition rates ($t=0$ data, $t=1$ all masks). Forward corruption turns final tokens into tagged drafts, wrong with probability $\rho$, using a frozen teacher that did not see the target token. Reverse generation proposes drafts at masks, then reviews them, keeping or replacing their values before finalizing. \emph{Bottom:} an example trajectory; solid boxes are final tokens, dashed orange boxes are drafts, and gray boxes are masks. Repeated review can return final tokens to drafts while retaining their values (Section~\ref{sec:sampler}).}\label{fig:overview}
+\end{figure}
+
+%==============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Foundational formulations.}
+D3PM formulates discrete diffusion through categorical transition matrices, including masking and token replacement \citep{austin2021d3pm}. Continuous-time discrete diffusion instead specifies transition rates and learns reverse jump dynamics \citep{campbell2022ctmc}. Within the absorbing-state setting, MDLM and MD4 express the training objective as a weighted denoising cross-entropy \citep{sahoo2024mdlm,shi2024md4}; SEDD learns ratios of noisy-state probabilities to parameterize reverse rates \citep{lou2024sedd}. Discrete flow matching constructs generation through prescribed probability paths and associated transition rates \citep{gat2024dfm}. We extend MDLM with tagged vocabulary-valued drafts, separate proposal and review targets, and an exact draft-entropy correction to the likelihood bound.
+
+\paragraph{Remasking and learned correction.}
+ReMDM revises tokens at inference time by remasking them, retaining MDLM's training objective but discarding each selected token's value before replacement \citep{wang2025remdm}. Our repeated-review sampler adapts its remasking cap but returns tokens to the draft state with their values retained. ProSeCo trains an MDM to correct self-generated errors and interleaves correction with unmasking \citep{schiff2026proseco}. We instead train proposals and reviews under a teacher-defined corruption process with an explicit draft status and an entropy-corrected likelihood bound. Earlier approaches include confidence-based remasking in Mask-Predict \citep{ghazvininejad2019maskpredict} and training on unrolled model predictions in SUNDAE \citep{savinov2022sundae}.
+
+\paragraph{Corruption and intermediate states.}
+GIDD and SCDD combine masking with uniform token replacement, allowing visible tokens to be incorrect without explicitly marking their status \citep{ruette2025gidd,wang2026scdd}. HDLM and MultiMDM introduce intermediate states through semantic clusters or additional mask symbols \citep{zhou2025hdlm,chen2026multimdm}. Our intermediate state instead holds an ordinary vocabulary token tagged as revisable, and its wrong values come from a contextual teacher distribution. Status-blind and uniform-draft controls separately test these design choices.
+
+\begin{table*}[t]
+\caption{Technical comparison of revision mechanisms. MDLM, ReMDM, and ProSeCo are experimental baselines; GIDD/SCDD are conceptual comparisons. ``Explicit status'' means the denoiser can distinguish tentative from final vocabulary tokens.}
+\label{tab:novelty}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{lXXc}
+\toprule
+Method & Revision mechanism & Training formulation & Explicit status? \\
+\midrule
+MDLM & Revealed tokens remain fixed & Masked-token prediction & No \\
+ReMDM & Remask selected tokens; discard their values & Unchanged MDLM training & No \\
+ProSeCo & Correct generated tokens during sampling & Correction trained on self-generated errors & No \\
+GIDD / SCDD & Revise through masking and token-replacement dynamics & Denoising under mixed corruption & No \\
+\textbf{Ours} & Review tagged drafts; keep or replace their values & Teacher-defined draft corruption; proposal and review targets; entropy-corrected bound & \textbf{Yes} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+%==============================================================================
+\section{Preliminaries and Problem Setup}
+\label{sec:prelim}
+
+\paragraph{Discrete sequences and generation task.}
+Let $\V$ be a finite vocabulary and $\mathcal X=\V^L$
+the space of length-$L$ categorical sequences. Given $x\sim p_{\mathrm{data}}$, we learn an unconditional generator $p_\theta(x)$. Text and DNA use fixed-length blocks;
+variable-length coding sequences are represented with
+\code{BOS}, \code{EOS}, and padding tokens within a fixed
+length. Tokenizations, data splits, and evaluation protocols
+are specified in Section~\ref{sec:setup}. Generation imposes
+no biological constraints: codon well-formedness is measured
+after sampling rather than enforced by the model.
+
+\paragraph{Time convention and transition rates.}
+We use $t\in[0,1]$ for forward corruption, with clean data
+at $t=0$ and an all-mask state at $t=1$. Generation runs
+in the reverse direction, from $t=1$ to $t=0$.
+A continuous-time transition rate $r_t(a,b)$ means that
+a state $a$ changes to $b\neq a$ with probability
+$r_t(a,b)\,dt+o(dt)$ over an infinitesimal forward interval;
+rates are nonnegative, and the diagonal generator entry is
+$-\sum_{b\neq a}r_t(a,b)$ \citep{campbell2022ctmc}.
+Reverse rates below are expressed per unit decrease in $t$.
+The finite-step sampler and its approximations are specified
+in Section~\ref{sec:sampler}.
+
+\paragraph{Masked diffusion.}
+MDLM uses the per-position state space $\V\cup\{M\}$,
+where $M$ is a mask symbol. Under a linear masking schedule,
+each position is independently masked with probability $t$:
+\[
+q(z_{t,i}\mid x_i)
+=(1-t)\,\ind[z_{t,i}=x_i]+t\,\ind[z_{t,i}=M].
+\]
+The reverse process reveals masked positions at rate $1/t$,
+drawing their values from a learned denoiser
+$p_\theta(\cdot\mid z_t,t)$; revealed tokens remain fixed.
+Its continuous-time negative evidence lower bound
+(NELBO) is
+\begin{equation}
+\mathcal L_{\mathrm{MDLM}}(\theta;x)
+=
+\E_{t\sim U(0,1)}
+\E_{z_t\sim q(\cdot\mid x)}
+\sum_{i:z_{t,i}=M}
+\frac{-\log p_\theta(x_i\mid z_t,t)}{t}
+\label{eq:mdlm-loss}
+\end{equation}
+\citep{sahoo2024mdlm,shi2024md4}.
+We suppress explicit time conditioning below.
+In implementation, training samples
+$t\sim U[10^{-3},1]$, while likelihood bounds are estimated
+over $(0,1]$; the MDM control retains upstream MDLM's mask
+probability $(1-10^{-3})t$.
+
+\paragraph{Draft-state representation.}
+We expand the per-position state space to
+\begin{equation}
+\cS=(\V\times\{F,D\})\cup\{M\},
+\label{eq:statespace}
+\end{equation}
+where $(v,F)$ is a final token and $(v,D)$ is a draft
+holding value $v$. The draft tag indicates revisability,
+not correctness. Generation starts from $M^L$ and ends
+with every position final; the output is the vector of
+final token values. This completion condition is distinct
+from application-specific validity, such as codon
+well-formedness. The next section defines the corruption
+kernel, learned reverse process, and training objective.
+
+%==============================================================================
+\section{Method}
+\label{sec:method}
+
+\subsection{Forward process with contextual drafts}
+\label{sec:forward}
+
+\paragraph{Drafts.}
+A frozen MDM teacher $\phi$ (the checkpoint we fine-tune from) defines the draft kernel. Let $A(x)\subset\{1,\dots,L\}$ be a pseudo-random partition computed by hashing $x$, so $A$ is a deterministic function of $x$. The teacher is run twice, once with the positions in $A$ masked and once with the complement masked; $\pi_{\phi,i}(\cdot\mid x,A)$ is the output at position $i$ from the pass in which $i$ was masked. For each position,
+\begin{align}
+K_{\phi,i}(v\mid x)&=(1-\rho)\,\ind[v=x_i]+\rho\,\widetilde\pi_{\phi,i}(v\mid x),\notag\\
+\widetilde\pi_{\phi,i}(v\mid x)&\propto\ind[v\neq x_i,\,v\neq M]\big(\pi_{\phi,i}(v\mid x,A)+\epsilon_\pi\big),
+\label{eq:kernel}
+\end{align}
+with $\epsilon_\pi=10^{-7}$. A draft vector $d$ is drawn once per sequence, $d_i\sim K_{\phi,i}$ independently, and kept for the whole trajectory. Each draft is wrong with probability exactly $\rho$, and a wrong value is what the teacher predicted without seeing $x_i$ while half of its neighbors were also hidden: a plausible, context-dependent error, unlike uniform noise. Its rate, however, does not depend on $t$, unlike that of the model's own drafts (Section~\ref{sec:owt}). The ``$\rho\sim U$'' arm uses $\rho(x)\in[0,1)$, a pseudo-random hash of the sequence (marginally uniform), so $q(d\mid x)$ stays a fixed kernel and Eq.~\eqref{eq:bound} holds with $\rho(x)$. The \emph{uniform} control replaces $\widetilde\pi_{\phi,i}$ by the uniform distribution on $\V\setminus\{x_i\}$.
+
+\paragraph{Stage process.}
+Independently of $d$, each position moves $F\to D$ at hazard $2/(1-t)$ and $D\to M$ at hazard $1/(1-t)$, which gives the stage marginals
+\begin{equation}
+\alpha_t=(1-t)^2,\quad \beta_t=2t(1-t),\quad m_t=t^2
+\label{eq:marginals}
+\end{equation}
+for final, draft and mask. These solve the forward equations with $\alpha_0=1$ and $m_1=1$, so every position passes through the draft stage and the process ends at the all-mask prior. The position's state at time $t$ is $(x_i,F)$, $(d_i,D)$ or $M$ with these probabilities.
+
+\subsection{Reverse process and objective}
+\label{sec:objective}
+
+By Bayes' rule on the stage process, the reverse rates are $M\to D$ at $\beta_t\frac{1}{1-t}/m_t=2/t$ and $D\to F$ at $\alpha_t\frac{2}{1-t}/\beta_t=1/t$. The model keeps these exact stage rates and learns only the token values: at a mask it \emph{proposes} $v\sim g_\theta(\cdot\mid z_t)$, at a draft it \emph{reviews}, choosing the final value $v\sim h_\theta(\cdot\mid z_t)$. Conditional on $d$, the reverse targets are $d_i$ for a proposal and $x_i$ for a review, and the continuous-time negative ELBO (the KL between path measures) is
+\begin{align}
+\mathcal L(\theta;x,d)&=\E_{t\sim U(0,1]}\,\E_{z_t\mid x,d}\textstyle\sum_{i}\ell_i(t,z_t),\notag\\
+\ell_i&=\ind[z_{t,i}=M]\,\tfrac{2}{t}\,\big[-\log g_\theta(d_i\mid z_t)\big]\notag\\
+&\quad+\ind[z_{t,i}=D]\,\tfrac{1}{t}\,\big[-\log h_\theta(x_i\mid z_t)\big].
+\label{eq:loss}
+\end{align}
+For each fixed $d$, $-\log p_\theta(x)\le\mathcal L(\theta;x,d)$, so training on $\E_d\mathcal L$ minimizes an average of valid bounds. This average charges the proposal for predicting the random draft. Because every position visits the draft stage, $d$ is a function of the trajectory, and mixing over $d$ gives a tighter valid bound that subtracts the exact draft entropy:
+\begin{align}
+-\log p_\theta(x)\le\mathcal B(\theta;x)&=\E_{d}\big[\mathcal L(\theta;x,d)\big]-\Hent(d\mid x),\notag\\
+\Hent(d\mid x)&=\textstyle\sum_i\big[h(\rho)+\rho\,\Hent(\widetilde\pi_{\phi,i})\big],
+\label{eq:bound}
+\end{align}
+with $h$ the binary entropy. The credit does not depend on $\theta$, so gradients are unchanged. Because $q(d\mid x)$ contains the frozen teacher, evaluating $\mathcal B$ takes two teacher passes per sequence; the model $p_\theta$ and sampling do not use the teacher. Hashing the partition matters: with a fresh random partition, $\mathcal B$ would exceed the fully marginal bound by $\mathrm I(A;d\mid x)$, which is 0.15 nats over two tokens in our toy enumeration at $\rho=0.3$; with $A=A(x)$ this gap is exactly zero. At $\rho=0$ and a copying review, Equation~\eqref{eq:loss} reduces to the MDLM NELBO, equal in value under the time change $u=t^2$ (verified exactly; Appendix~\ref{app:checks}).
+
+\paragraph{Parameterization and initialization.}
+One network with one output head serves both roles: read at a mask it is $g_\theta$, read at a draft it is $h_\theta$. The review adds one learned scalar, a \emph{copy logit}, to the logit of the draft's own value. In the \emph{visible} arm a draft with value $v$ enters as $e_M+\gamma\odot(e_v-e_M)+s$, where $e$ are the checkpoint's token embeddings and the gate $\gamma$ and status vector $s$ are learned and initialized at zero. At initialization a draft therefore looks exactly like a mask and the network reproduces the source MDM bit for bit (checked on an LM1B MDLM and on the OpenWebText MDLM: maximum logit difference 0). The visible arm adds $2H+1$ parameters (1{,}537 at hidden size $H=768$). The \emph{hidden} arm embeds a draft exactly like a final token ($e_v$), so the network cannot tell drafts from final tokens; transitions, losses, kernel and copy logit are unchanged. The two arms therefore also start differently: the visible arm starts as the source MDM, the hidden arm starts treating drafts as clean context. The \emph{MDM control} continues MDLM training from the same checkpoint for the same steps. All arms have the same backbone and head.
+
+\subsection{Sampling and repeated review}
+\label{sec:sampler}
+
+Generation starts from $M^L$ and takes $T$ steps of size $\Delta=(1-\epsilon_s)/T$ from $t=1$, with $\epsilon_s=10^{-5}$. In a step from $t$ to $s=t-\Delta$, one network call gives proposals and reviews for every position; each mask becomes a draft with probability $1-(s/t)^2$ (value from $g_\theta$) and each draft becomes final with probability $\Delta/t$ (value from $h_\theta$). These are the exact one-jump stage probabilities; token values are frozen within a step and the two-jump mass $M\to D\to F$ is folded into $M\to D$. One last call reviews the remaining drafts and fills any remaining mask by argmax, as MDLM's noise-removal step does, so a budget of $T$ steps costs at most $T+1$ calls, as for MDLM (calls are skipped when no position changes). On OpenWebText, tokens are drawn with nucleus $p=0.9$ as in the published protocol; on DNA and codons, from the full distribution. The teacher is never used at sampling time.
+
+\paragraph{Repeated review (redraft).}
+With strength $\eta$, in each step a final token returns to the draft stage with probability $\sigma_t=\min(\eta,\,2s/(1-t))$, keeping its value, and the draft-to-final probability becomes $\Delta/t+\sigma_t\alpha_t/\beta_t$. This keeps the expected final-stage mass of a step unchanged \emph{if} the occupancies equal $\alpha_t$ and $\beta_t$; the sampler's occupancies match these only up to discretization error, so this is a first-order design heuristic, not a guarantee, and redraft changes the sampled distribution. A re-drafted token is reviewed again at no extra network calls. This is the draft-stage analogue of ReMDM's capped remasking, which remasks an unmasked token with probability $\min(\eta,(1-\alpha_s)/\alpha_t)$ under MDLM's schedule \citep{wang2025remdm}; there the value is lost, here it is kept and the review sees it. The same $\eta$ is therefore not the same amount of revision for the two samplers. Appendix~\ref{app:algos} gives pseudocode.
+
+\paragraph{Cost and status of claims.}
+A teacher-arm training step costs 1.9--2.2$\times$ an MDM step (Appendix~\ref{app:config}); sampling costs the same as MDLM. 
+
+%==============================================================================
+\begin{figure*}[t] \centering \includegraphics[width=\textwidth]{figures/cross_modality.pdf} \caption{\textbf{Draft-state against MDM across modalities at an equal step budget.} Dashed: no remasking (draft-state with one review per draft; MDM control, ancestral). Solid: each method at its best remasking strength, chosen per $T$ on the plotted metric of the reported samples (draft-state: redraft; MDM: ReMDM; equal $\eta$ is not equal revision, Section~\ref{sec:sampler}). \textbf{(a)} OpenWebText MAUVE ($\uparrow$, log scale), sampling seed 1: redraft $\eta\in\{0.1,0.2,0.3\}$ on the $\rho=0.5$ arm, ReMDM $\eta\in\{0.04,0.1,0.2,0.3\}$ on the released MDLM (which selects 0.04 at every $T$). \textbf{(b)} hg38 6-mer spectrum JS divergence to held-out data ($\downarrow$, log scale). \textbf{(c)} share of well-formed codon genes ($\uparrow$). In (b) and (c), $\eta\in\{0,0.05,0.1,0.2\}$ for both methods, and MDM also takes the better of its stage-1 and control checkpoints. Dotted: held-out data. Bio points: means over three sampling seeds (sd in Table~\ref{tab:bio}).} \label{fig:cross} \end{figure*}  \section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{OpenWebText.}
+GPT-2 tokens \citep{radford2019gpt2}, length-1024 blocks, the last 100k documents of OpenWebText \citep{gokaslan2019owt} as validation, as in MDLM. All arms start from the released MDLM OpenWebText checkpoint (DiT, \citealp{peebles2023dit}; 169.6M parameters), which is also the teacher, and train for 20{,}000 steps at effective batch 256, learning rate $10^{-4}$ with 500 warm-up steps, EMA 0.999; the final EMA weights are evaluated without checkpoint selection. Arms: the MDM control; teacher drafts with visible status at $\rho\in\{0.25,0.5\}$ and with $\rho\sim U$; teacher drafts with hidden status at $\rho\in\{0.25,0.5\}$; uniform drafts with visible status, $\rho=0.25$. The $\rho=0.5$ visible arm, our headline, was trained with three seeds; every other arm with one. Three ``copy'' processes, whose drafts start at $x_i$ and are re-noised, are reported in Appendix~\ref{app:extra}. External baselines are the released MDLM \citep{sahoo2024mdlm}, ReMDM on that checkpoint \citep{wang2025remdm} at its published settings (capped remasking, $\eta=0.04$, for $T<1024$; its loop schedule at $T=1024$) and with capped remasking at $\eta\in\{0.1,0.2,0.3\}$, ReMDM at its published setting on our MDM control, and the released ProSeCo checkpoint \citep{schiff2026proseco}. For redraft, ReMDM and ProSeCo we also sweep the nucleus $p\in\{0.8,0.85,0.9,0.95,1\}$ at $T\le256$ (Table~\ref{tab:nucleus}). All are re-evaluated under our pipeline, which reproduces their published gen-PPL and MAUVE at $T\ge128$ to within 3\% in gen-PPL and 0.06 in MAUVE (Appendix~\ref{app:extra}).
+
+\paragraph{DNA and codons.}
+MDLM reports masked-diffusion models of hg38 \citep{sahoo2024mdlm}, but we train our own so that teacher, initialization and control share one backbone and tokenization. Each modality has three stages: (1) an MDM trained from scratch, which is also the teacher and the initialization; (2) three arms fine-tuned from it for the same steps, optimizer, batch and seed: the MDM control, visible status with $\rho=0.5$, and hidden status with $\rho=0.5$; (3) sampling at equal $T$. \textbf{DNA:} the hg38 reference \citep{schneider2017grch38}, split by the Basenji intervals used by HyenaDNA and Caduceus \citep{kelley2018basenji,nguyen2023hyenadna,schiff2024caduceus} (overlapping intervals merged per split; the split is by interval, not chromosome, so held-out windows share chromosomes with training and repeats may recur across splits), 1024-bp windows over $\{A,C,G,T,N\}$ (2.20M / 249k / 218k train / validation / test). DiT 8$\times$512 (28.6M parameters); MDM 80k steps, arms 20k. \textbf{Codons:} Ensembl 116 human protein-coding CDS \citep{dyer2025ensembl}, complete, longest transcript per gene, mitochondrial genes dropped, split by gene with identical CDS kept together (near-identical paralogs are not; 17{,}609 / 1{,}017 / 937 genes); one gene per row as \code{[BOS] codons [EOS] PAD$\dots$} over 64 codons plus 3 specials (1024 tokens; 12.5\% of genes cropped). DiT 6$\times$384 (12.6M); MDM 30k steps, arms 4k. Both use batch 64, learning rate $3\times10^{-4}$ (MDM) and $10^{-4}$ (arms), EMA 0.999.
+
+\paragraph{Metrics.}
+\emph{Text:} gen-PPL of 5{,}000 samples under GPT-2 Large ($\downarrow$), unigram entropy (data 5.44), and MAUVE against 5{,}000 validation blocks \citep[$\uparrow$;][]{pillutla2021mauve}; validation perplexity upper bound from Equation~\eqref{eq:bound}, $t\in(0,1]$, on 4{,}096 evenly spaced blocks (released checkpoints: all 110{,}473 blocks). \emph{DNA:} bits/bp under an autoregressive judge (6-layer transformer, same training split), 6-mer spectrum JS divergence to held-out data ($\downarrow$; data floor 0.0025), and 6-mer entropy (data 11.54). \emph{Codons:} the share of well-formed genes (\code{[BOS]}, ATG, at least two codons with no premature stop, a terminal stop codon, then \code{[EOS]} and only padding; $\uparrow$; held-out data 0.88 because 12.5\% of genes are cropped), mean gene length (data 512 codons), pairwise identity between samples (data 0.015; high means repeats), and judge bits per codon (length-confounded). A judge score \emph{below} the data value signals over-concentration, so every quality number is read next to a diversity number. Bio cells: 512 samples per sampling seed.
+
+\paragraph{Compute and variability.}
+We compare methods at equal sampling step budgets $T$.
+Measured network calls are within 3\% of $T+1$ for $T \le 256$
+and diverge at larger budgets.
+Teacher-based arms use $1.9$--$2.2\times$ the control's training
+compute per step.
+The headline OpenWebText arm is evaluated across three training seeds.
+Other reported standard deviations reflect repeated sampling from a
+single checkpoint and capture sampling variability only.
+Small MAUVE gaps, such as the lead over ProSeCo at $T=256$,
+should be interpreted in light of that variability.
+
+%==============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{OpenWebText: which forward process?}
+\label{sec:owt}
+
+\begin{table*}[t]
+\caption{\textbf{OpenWebText at an equal step budget $T$.} Gen-PPL ($\downarrow$, GPT-2 Large), MAUVE ($\uparrow$) and unigram entropy (data 5.44) of 5{,}000 samples, one sampling seed unless $\pm$ (sd) is shown: over three sampling seeds of one checkpoint, or, in the first redraft row, over three training seeds (seed 0 as its three-sampling-seed mean). Val.\ PPL: bound of Eq.~\eqref{eq:bound} ($\downarrow$), $t\in(0,1]$, 4{,}096 validation blocks; $^*$ all 110{,}473 blocks (control there: 22.83); blank: same checkpoint as above. ReMDM at $\eta\in\{0.1,0.2,0.3\}$, other redraft $\eta$, and $T\in\{512,1024\}$: Table~\ref{tab:sweep}. Arms: 20k fine-tuning steps from the released MDLM. Bold: best in column, where the lead exceeds the seed spread.}
+\label{tab:owt}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccccccccc}
+\toprule
+& & & \multicolumn{4}{c}{gen-PPL by $T$} & \multicolumn{2}{c}{MAUVE} & \multicolumn{2}{c}{entropy} & val.\ PPL \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+& Model & $\eta$ & 32 & 64 & 128 & 256 & 128 & 256 & 128 & 256 & ($\le$) \\
+\midrule
+\multirow{5}{*}{baselines}
+& MDLM, released & -- & 100.9 & 72.7 & 60.3 & 54.7 & .016 & .024 & 5.506 & 5.482 & 22.86$^*$ \\
+& MDM control (20k ft) & -- & 108.7\sd{0.3} & 77.1\sd{0.6} & 64.1 & 58.0 & .018 & .019 & 5.515 & 5.490 & 23.04 \\
+& ReMDM (released MDLM) & 0.04 & 94.6 & 60.9 & 42.7 & 30.7 & .067 & .193 & 5.427 & 5.335 & -- \\ & ReMDM (MDM control) & 0.04 & 103.8 & 66.3 & 47.0 & 33.8 & .050 & .135 & 5.434 & 5.339 & \\
+& ProSeCo, released & -- & 118.4 & 40.8 & 23.0 & 16.5 & .311 & .602 & 5.450 & 5.367 & 23.18$^*$ \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{draft-state,\\one review\\per draft}}
+& teacher, visible, $\rho=0.25$ & 0 & 111.4 & 86.4 & 75.4 & 70.2 & .011 & .014 & 5.553 & 5.535 & 39.10 \\
+& teacher, hidden, $\rho=0.25$ & 0 & 145.6 & 112.2 & 97.4 & 89.8 & .007 & .008 & 5.564 & 5.542 & 41.35 \\
+& uniform, visible, $\rho=0.25$ & 0 & 181.9 & 152.8 & 140.4 & 135.4 & .006 & .006 & 5.631 & 5.629 & 29.47 \\
+& teacher, visible, $\rho=0.5$ & 0 & 98.3\sd{0.2} & 79.3\sd{0.2} & 70.6 & 66.7 & .012 & .014 & 5.528 & 5.509 & 58.80 \\& teacher, hidden, $\rho=0.5$ & 0 & 165.5 & 132.6 & 116.3 & 109.6 & .005 & .005 & 5.537 & 5.522 & 67.45 \\
+& teacher, visible, $\rho\sim U$ & 0 & 102.3 & 81.1 & 72.8 & 68.9 & .011 & -- & 5.523 & -- & 61.54 \\
+\midrule
+\multirow{8}{*}{\shortstack[l]{draft-state,\\redraft}}
+& teacher, visible, $\rho=0.5$ & 0.2 & \textbf{53.2\sd{0.2}} & \textbf{31.4\sd{0.1}} & \textbf{21.0\sd{0.1}} & \textbf{15.3\sd{0.1}} & \textbf{.51\sd{.05}} & .63\sd{.03} & 5.358 & 5.273 & 58.81\sd{0.01} \\
+& teacher, hidden, $\rho=0.5$ & 0.2 & 65.6 & 36.6 & 24.1 & 17.7 & .387 & .534 & 5.367 & 5.288 & \\
+& teacher, visible, $\rho=0.5$ & 0.1 & 67.2\sd{0.1} & 41.5\sd{0.2} & 27.6\sd{0.1} & 19.7\sd{0.1} & .33\sd{.03} & .61\sd{.05} & 5.408 & 5.335 & \\
+& teacher, hidden, $\rho=0.5$ & 0.1 & 91.4 & 51.8 & 32.7 & 22.9 & .176 & .439 & 5.417 & 5.348 & \\
+& teacher, visible, $\rho=0.25$ & 0.1 & 84.6 & 55.3 & 39.5 & 29.9 & .121 & .335 & 5.477 & 5.423 & \\
+& teacher, hidden, $\rho=0.25$ & 0.1 & 100.8 & 63.3 & 45.0 & 34.1 & .072 & .258 & 5.489 & 5.435 & \\
+& uniform, visible, $\rho=0.25$ & 0.1 & 153.3 & 117.6 & 97.4 & 84.9 & .007 & .007 & 5.565 & 5.538 & \\
+& teacher, visible, $\rho\sim U$ & 0.1 & 77.5 & 65.4 & 61.5 & 56.8 & -- & -- & -- & -- & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/owt_quality_diversity.pdf}
+\caption{\textbf{Quality against diversity on OpenWebText.} Gen-PPL ($\downarrow$, log scale) against unigram entropy for $T=32$ to 256 (1024 where run); points along each curve, entropy falls as $T$ grows. Dotted line: data entropy 5.44. Lower right is better. Redraft $\eta=0.1$ and 0.2: mean of three sampling seeds at $T\le256$; other points one sampling seed.}
+\label{fig:qd}
+\end{figure}
+
+\textbf{One review per draft.} With redraft disabled ($\eta=0$), the visible teacher variants trained at $\rho=0.5$ or $\rho\sim U$ have the lowest gen-PPL among draft models at every tested budget. The visible teacher variant at $\rho=0.25$ comes next, ahead of the hidden and uniform variants. With one review per draft, the visible teacher variants with $\rho=0.5$ and $\rho\sim U$ beat the matched MDM on gen-PPL only at $T=32$, both with slightly lower unigram entropy. The MDM leads at larger budgets and has higher MAUVE wherever reported. All draft variants have worse validation perplexity bounds than the control. Increasing $\rho$ from 0.25 to 0.5 improves gen-PPL but worsens the bound (Table~\ref{tab:owt}, middle block, and Figure~\ref{fig:owt-fp}).
+
+\textbf{Why $\rho$ matters.} At generation time, the model reviews its own proposals, which are much less reliable than the teacher drafts it saw during training. The $\rho=0.25$ models change only 23--26\% of their drafts at $T=32$, close to their training error rate. At $\rho=0.5$ the reviewer changes 54\%, and in a separate diagnostic it corrects more teacher drafts than it damages. These checks suggest that training with more errors makes the reviewer more willing to revise (Appendix~\ref{app:extra}).
+
+
+
+\begin{table*}[t]
+\caption{\textbf{DNA and codons at an equal step budget}, mean over three sampling seeds of one checkpoint (sd of the primary metric $\le$0.0004 for DNA, $\le$0.03 for codons). DNA cells: 6-mer JS ($\downarrow$) / judge bits per bp / 6-mer entropy; data 0.0025 / 1.644 / 11.54. Codon cells: well-formed share ($\uparrow$) / mean length in codons / pairwise identity; data 0.88 / 512 / 0.015. ``Best $\eta$'': the remasking strength in $\{0,0.05,0.1,0.2\}$ with the best primary metric on these samples (redraft for draft-state, ReMDM for MDM; MDM also chooses between its stage-1 and control checkpoints). Bound: bits per bp / per token (including padding) on the test split, $t\in(0,1]$, mean of 5 noise seeds ($\downarrow$); for ``MDM, best $\eta$'' the checkpoint selected at $T=256$.}
+\label{tab:bio}
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccccc}
+\toprule
+& $T$ & MDM control, ancestral & draft-state (visible), default & hidden, default & MDM, best $\eta$ & draft-state, best $\eta$ \\
+\midrule
+\multirow{4}{*}{DNA}
+& 16 & .0088 / 1.909 / 11.63 & .0079 / 1.900 / 11.62 & .0102 / 1.917 / 11.67 & .0084 / 1.904 / 11.65 & \textbf{.0073} / 1.886 / 11.60 \\
+& 64 & .0058 / 1.865 / 11.58 & .0050 / 1.848 / 11.58 & .0069 / 1.877 / 11.64 & \textbf{.0047} / 1.849 / 11.59 & .0050 / 1.848 / 11.58 \\
+& 256 & .0043 / 1.830 / 11.56 & .0040 / 1.825 / 11.57 & .0057 / 1.853 / 11.64 & \textbf{.0033} / 1.807 / 11.57 & .0040 / 1.825 / 11.57 \\
+& bound & 1.577 & 1.623 & 1.642 & 1.585 (stage 1) & \\
+\midrule
+\multirow{4}{*}{codons}
+& 16 & .000 / 17 / .017 & .374 / 16 / .107 & .278 / 15 / .108 & .225 / 19 / .054 & \textbf{.391} / 15 / .096 \\
+& 64 & .012 / 75 / .025 & .684 / 53 / .045 & .518 / 53 / .037 & \textbf{.917} / 82 / .035 & .717 / 57 / .045 \\
+& 256 & .380 / 222 / .018 & .801 / 161 / .024 & .662 / 153 / .022 & \textbf{.939} / 233 / .019 & .833 / 154 / .024 \\
+& bound & 2.674 & 2.749 & 2.748 & 2.674 (control) & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Ablations: does the draft stage matter?}
+\label{sec:ablations}
+
+
+\textbf{H1 (visible status).} Both models see the draft token. The visible model also gets a tag marking that token as tentative. On OpenWebText, the visible model achieves lower gen-PPL than the hidden model at both tested draft error rates, with and without redraft (Table~\ref{tab:owt}). For example, with one review per draft at $T=32$ and $\rho=0.5$, the visible model scores 98.3 versus 165.5 for the hidden model.
+
+A separate test at $\rho=0.25$ gives both models teacher drafts to review in a single call. They correct similar fractions of wrong drafts and change similar fractions of correct drafts into errors. The visible model's advantage shows up in the full generation run, when the models have to propose and review their own drafts.
+
+\textbf{H3 (plausible drafts).} Uniform replacement gives the best likelihood bound among draft variants but the worst samples at each tested budget with the default sampler. The reviewer repairs 40\% of wrong drafts from its training corruption and only 6.3\% of its own wrong drafts (Table~\ref{tab:owt}).
+
+\textbf{H4 (drafts as context).} Hiding neighboring drafts increases gen-PPL by 54--93\% at $T=32$, even though drafts reviewed together remain visible. Randomizing the draft under review hurts the $\rho=0.25$ variant most, the $\rho=0.5$ variant less, and the $\rho\sim U$ variant little. The latter still benefits from seeing other drafts (Table~\ref{tab:ablation}).
+
+\subsection{Repeated review against remasking}
+\label{sec:redraft}
+
+
+\textbf{H2 (quality and diversity at equal step budgets).} We turn on repeated review for the same visible $\rho=0.5$ checkpoint. Stronger redraft lowers both gen-PPL and unigram entropy. We chose $\eta=0.2$ using the reported metrics and observed similar scores with additional sampling and training seeds. (Table~\ref{tab:owt}, bottom block, and Table~\ref{tab:sweep}).
+
+\textbf{Against ReMDM.} The published ReMDM strength gives its best MAUVE in our sweep. Stronger remasking can lower gen-PPL while reducing diversity and MAUVE. Redraft achieves lower gen-PPL through $T=256$, also leads at comparable entropy, and improves MAUVE at the reported budgets (Figure~\ref{fig:qd} and Table~\ref{tab:sweep}).
+
+\textbf{Against ProSeCo.} Redraft improves MAUVE most clearly at $T=64$ and 128, reaching 0.51 versus 0.31 at 128 steps. At 256 steps the MAUVE gap is within noise. Redraft has lower gen-PPL through $T=256$ and lower unigram entropy, while ProSeCo has lower gen-PPL at comparable entropy (Table~\ref{tab:nucleus}). At $T=512$ and 1024, where redraft was tested at $\eta=0.1$, neither method consistently leads across metrics. Lowering review temperature further trades diversity for lower gen-PPL (Figure~\ref{fig:qd} and Appendix~\ref{app:extra}).
+
+\subsection{DNA and codons}
+\label{sec:bio}
+
+
+Figure~\ref{fig:cross} and Table~\ref{tab:bio} compare the visible teacher variant with masked diffusion on DNA and codons, both with the default samplers and after selecting revision strengths on the reported metrics.
+
+\textbf{Without extra revision.} One review improves codon well-formedness over the matched control, reaching 0.80 versus 0.38 at $T=256$. On DNA, it improves the mean 6-mer JS score over the matched fine-tuned control, while the original stage-1 checkpoint leads from $T=32$ onward or is within sampling variation at $T=32$. Visible status helps with the default sampler in both domains. With redraft, the visible and hidden codon variants are similar at larger budgets.
+
+\textbf{With tuned revision.} On codons, draft-state leads at $T=16$ with more repeated samples, and ReMDM leads from $T=32$ onward. On DNA, draft-state leads at the smallest budget, the methods are close at intermediate budgets, and masked diffusion leads at $T=256$. Remasking itself does not improve the DNA baseline beyond sampling noise.
+
+\textbf{Diversity under redraft.} Strong redraft can lower the DNA judge score while producing low-complexity samples, worsening the 6-mer distribution and increasing overlap with training sequences. On codons, lower judge bits can also coincide with more duplicates. Distributional metrics and diversity help distinguish these outcomes from genuine sample improvements.
+
+\textbf{Likelihood.} Draft-state variants have worse held-out likelihood bounds than the matched control on both DNA and codons (Table~\ref{tab:bio}).
+
+%==============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{What the evidence supports.}
+(i) An observable draft stage helps: visible beats hidden status on OpenWebText at both $\rho$ with and without redraft, and on DNA and codons with one review per draft; with redraft the codon hidden arm catches up from $T=128$ (H1). Contextual errors beat uniform ones (H3). (ii) On OpenWebText, redraft on the $\rho=0.5$ visible arm beats ReMDM at its best strength and ProSeCo up to $T=256$, robustly across training seeds, but with less diversity than ProSeCo and only at few steps (H2). (iii) Without remasking, the draft stage repairs codon gene structure that MDM rarely gets right. (iv) On DNA and codons, MDM at its best remasking strength is ahead beyond $T=16$, so H2 does not hold there in general. (v) Repeated review is partly a diversity knob and collapses DNA samples. Why redraft transfers to text but not to DNA and codons is open.
+
+\paragraph{Mechanism.} The review is trained on teacher drafts but applied to the model's own drafts, which are wrong far more often (80--87\% for the $\rho=0.5$ and $\rho\sim U$ arms, Appendix~\ref{app:extra}); raising $\rho$ narrows the gap at a large cost in the bound. Training on the model's own samples, as SUNDAE does \citep{savinov2022sundae}, is the natural remedy. Our copy processes did not get there (Appendix~\ref{app:extra}): self re-noise was 2.6--3.1$\times$ worse than MDLM in gen-PPL, and uniform re-noise came within 1.5--2.8 PPL of the control's bound but gave no sample gain, with or without redraft.
+
+\paragraph{Limitations.}
+\emph{Seeds:} only the OpenWebText headline arm has three training seeds; every other arm (all bio arms, the hidden $\rho=0.5$ control) has one. \emph{Selection:} $\eta$ on OpenWebText was chosen on one sampling seed and checked on two others  \emph{Compute:} teacher arms cost 1.9--2.2$\times$ per training step and were compared at equal steps, not equal compute. \emph{Baselines:} ProSeCo was trained far longer than our 20k-step arms; the ReMDM sweep covers $T\le256$; GIDD, SCDD and DDPD were not run. \emph{Metrics:} gen-PPL and the judges reward low entropy, and our best text sampler is below the data entropy; codon samples are much shorter than real genes for every model (at most 250 against 512 codons), likely because half of the training tokens are padding; well-formedness is syntactic, not functional. 
+
+%==============================================================================
+\section{Conclusion}
+
+Draft-state diffusion makes tentative tokens explicit in a masked diffusion model's state and trains a review on plausible, teacher-generated errors under a valid, entropy-corrected bound. On OpenWebText, repeated review of visible drafts gives better few-step samples than remasking and than a self-correcting MDM across training seeds, at some cost in diversity and likelihood; a status-blind control is worse at every budget. On DNA and codons the picture is mixed: without remasking the draft stage raises the share of well-formed codon genes from at most 0.38 to 0.37--0.80, but masked diffusion with its best remasking strength is ahead beyond the smallest budget. Next steps: train the review on the model's own drafts (the main train/generation mismatch), and add training seeds for the controls and bio arms.
+
+\section*{Impact Statement}
+This work studies a general mechanism for discrete sequence generation. Our text models inherit the biases of web text, and better generation can help produce misleading content. Our DNA and codon models generate sequences that are evaluated only by statistical and syntactic metrics; none has been tested for biological function, and the work makes no claims about it.
+
+\clearpage \bibliographystyle{icml2026}
+\bibliography{references}
+
+%==============================================================================
+\newpage
+\appendix
+\onecolumn
+
+\section{Correctness Checks}
+\label{app:checks}
+
+\paragraph{Continuous-time process.}
+We enumerated 10 scenarios with $|\V|=3$ and $L\in\{1,2,3\}$ (\code{enumeration/ct\_checks.py}). All 7{,}028 assertions passed. For an equality between $a$ and $b$, the code measures the scaled error $\lVert a-b\rVert_\infty/\max(1,\lVert a\rVert_\infty,\lVert b\rVert_\infty)$, where the norm is the largest absolute entry. The largest scaled error was approximately $7.6\times10^{-11}$ for a finite-difference derivative and at most $4\times10^{-15}$ for the remaining equalities. The stage marginals satisfy the forward equations and their endpoint conditions. The reverse rates are $2/t$ for $M\to D$ and $1/t$ for $D\to F$. The continuous-time sampler assigns total probability one to all-final sequences. The time-integrated loss in Eq.~\eqref{eq:loss} agrees with the NELBO computed from the reverse jump chain.
+
+\paragraph{Entropy credit and likelihood bounds.}
+The enumerated kernel sums to one and gives $P(d_i\neq x_i)=\rho$. For a given partition $A$, the credit equals the enumerated entropy of $d$ conditional on $x$ and $A$. Let $\mathcal B$ use the credit averaged over partitions and let $\mathcal B_{\mathrm{marg}}$ use the entropy $\Hent(d\mid x)$ after marginalizing over $A$. For every enumerated $x$, both random and optimal tabular heads satisfy $\mathrm{NLL}\le\mathcal B_{\mathrm{marg}}\le\mathcal B\le\E_d\mathcal L$. We obtain $\E_d\mathcal L-\mathcal B_{\mathrm{marg}}=\Hent(d\mid x)$ and $\mathcal B-\mathcal B_{\mathrm{marg}}=\mathrm I(A;d\mid x)$. The latter gap vanishes for uniform drafts, a partition fixed given $x$, or $\rho=0$. With a hashed partition, both bounds equal Eq.~\eqref{eq:bound}. For two dependent tokens with a context-dependent kernel, a random partition, $\rho=0.3$ and optimal heads, the four quantities average to $1.928\le1.938\le2.088\le3.551$ nats per sequence. At $\rho=0$, enumeration also recovers the MDLM NELBO for a status-blind proposal and a review that copies its draft.
+
+\paragraph{Monte Carlo loss and sampling.}
+We tabulated networks with $|\V|=3$, $L=2$ and $\rho=0.3$. Over 12 seeds with 180{,}000 sequences per seed, the mean uncorrected loss was 4.7597 nats per sequence for the visible arm (exact 4.7538) and 4.9975 for the hidden arm (exact 4.9986). For the visible arm, we estimated total-variation distance by comparing 100{,}000 sampled sequences at each budget with the exact continuous-time distribution. On a uniform grid ending at $t=0$, the toy sampler forces every remaining mask to become a draft on the penultimate step and samples the remaining reviews on the last step. The evaluation sampler in Section~\ref{sec:sampler} uses a grid ending at $\epsilon_s$ and a final argmax call. The toy sampler's estimated distances were 0.077, 0.0065 and 0.0032 at 2, 16 and 64 NFE, respectively, with a sampling noise floor of about 0.003.
+
+\paragraph{Initialization and unit tests.}
+On an LM1B MDLM checkpoint, the visible arm's initial logits matched those of our MDLM implementation with draft positions masked, with maximum absolute difference zero. The two OpenWebText copy-process arms, which use the same visible initialization, also gave a maximum absolute difference of zero against the loaded OpenWebText MDLM. For redraft, a one-step unit test checks that the expected final-stage mass agrees with the base step when both start at the prescribed stage marginals. Tests in \code{dsd/tests} also cover the kernels, the hidden backbone's invariance to relabeling drafts as final, the MDM control against the reference MDLM, padding, bound estimation, sampler call counts, training resumption, and the DNA and codon data splits and metrics.
+
+
+\section{Configuration and Compute}
+\label{app:config}
+
+Table~\ref{tab:config} summarizes training and sampling across the three datasets. We use nucleus sampling ($p=0.9$) on OpenWebText and draw from the full token distribution on DNA and codons.
+
+\begin{table}[h]
+\caption{Training and sampling settings for the main diffusion experiments.}
+\label{tab:config}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Training} & \textbf{OpenWebText} & \textbf{DNA (hg38)} & \textbf{Codons (Ensembl 116)} \\
+\midrule
+DiT layers $\times$ width & $12\times768$ & $8\times512$ & $6\times384$ \\
+Backbone parameters & 169.6M & 28.6M & 12.6M \\
+Dropout & 0.1 & 0 & 0.1 \\
+Vocabulary (plus mask) & GPT-2 (50,257) & $\{A,C,G,T,N\}$ & 64 codons + BOS, EOS, PAD \\
+Stage-1 training steps & Released MDLM & 80,000 & 30,000 \\
+Fine-tuning steps & 20,000 & 20,000 & 4,000 \\
+Effective batch size & 256 ($64\times4$) & 64 & 64 \\
+Wrong-draft rate $\rho$ & 0.25, 0.5 or hashed $\rho(x)$ & 0.5 & 0.5 \\
+Hardware & B200 (full GPU or 90\,GB slice) & H200 & H200 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Sampling and evaluation}} \\
+Token sampling & Nucleus $p=0.9$ & Full distribution & Full distribution \\
+Samples per seed & 5,000 (self re-noise copy arm 1,000) & 512 & 512 \\
+Training seeds & 0 (visible $\rho=0.5$ uses 0, 1, 2) & 0 & 0 \\
+Sampling seeds & 1 (also 2, 3 where indicated) & 0, 1, 2 & 0, 1, 2 \\
+\bottomrule
+\end{tabular*}
+
+\par\medskip
+\begin{minipage}{\linewidth}
+\footnotesize\raggedright
+\textbf{Shared training settings.} All sequences have length 1024. We use bf16 autocast and AdamW ($\beta=(0.9,0.999)$, zero weight decay, gradient norm clip 1.0). The learning rate stays constant after linear warm-up. For DNA and codons, stage 1 uses $3\times10^{-4}$ with 1,000 warm-up steps. Fine-tuning uses $10^{-4}$ with 500 warm-up steps on all three datasets. Visible arms use $10\times$ this rate for the gate, status embedding and copy logit. Hidden arms use the multiplier for the copy logit alone. The control has no added parameters.\par
+\smallskip
+\textbf{Checkpoints and EMA.} Initialization and teacher weights come from \code{kuleshov-group/mdlm-owt} on OpenWebText and from the stage-1 EMA with the lowest validation bound on DNA and codons. All fine-tunes use the last-step EMA. At update $n$, its decay is $\min(0.999,(n+1)/(n+10))$, reaching 0.99776 at codon fine-tuning step 4,000.\par
+\smallskip
+\textbf{Diffusion times and bounds.} Training times are stratified on $[10^{-3},1]$ per microbatch. The MDM control masks each token with probability $(1-10^{-3})t$. Model comparisons use $(0,1]$ for bounds, while stage-1 selection and the upstream OpenWebText reproduction use $[10^{-3},1]$. The sampler grid runs from 1 to $10^{-5}$.\par
+\smallskip
+\textbf{Teacher and sampler precision.} The teacher kernel uses a hashed partition and smoothing $\epsilon_\pi=10^{-7}$. From bf16 logits, we compute $\widetilde\pi_\phi$ and $p\log p$ in float32 and sum entropy in float64. DNA and codon samplers draw tokens in float64 from bf16 network outputs. OpenWebText uses each method's published sampling precision.
+\end{minipage}
+\end{table}
+
+\begingroup\small
+\textbf{OpenWebText evaluation.} The released MDLM's validation PPL bound was 22.86 on $(0,1]$ and 22.92 on $[10^{-3},1]$. For the headline result, training seed 0 used sampling seeds 1--3, and training seeds 1 and 2 each used sampling seed 1. Draft, MDLM and ReMDM drew tokens in float64 after bf16 nucleus filtering. ProSeCo converted to float64 after the denoiser log-softmax and before the corrector log-softmax.
+
+\textbf{Training cost.} On one 90\,GB B200 slice, a small DiT with random weights took 2.05--2.16$\times$ the MDM step time with teacher drafts and 1.08--1.11$\times$ with uniform drafts. The two round-1 OpenWebText teacher runs took 17.1 and 17.5 hours. In H200 pilots (batch 64, length 1024), MDM and teacher throughput was 11.5 and 6.1 steps/s on DNA ($1.9\times$ slowdown), and 19.3 and 9.6 on codons ($2.0\times$).
+
+\textbf{Sampling cost.} Draft proposals and reviews share one forward pass. With caching, the standard draft and MDLM samplers each report at most $T+1$ calls per sequence, counting the final argmax even on a cache hit. At $T=512$ and 1024, the default visible $\rho=0.5$ arm averaged 503.7 and 886.7 calls on OpenWebText, versus 444.1 and 649.0 for MDLM. Review ablations count extra forwards separately. ProSeCo uses $T/4$ denoising steps with up to three corrector calls per step.\par
+\endgroup
+
+\section{Algorithms}
+\label{app:algos}
+
+\begin{algorithm}[H]
+\caption{One optimizer step for teacher-draft training}
+\label{alg:train}
+\begin{algorithmic}[1]
+\REQUIRE Frozen teacher $\phi$, model $\theta$, wrong-draft rate $\rho$, and $K$ microbatches ($K=4$ for OpenWebText, $1$ for DNA and codons)
+\STATE Clear the accumulated gradients.
+\FOR{each microbatch $x$}
+  \STATE For each sequence $x_b$, compute the partition $A(x_b)$ by hashing $x_b$. Mask each half in turn and use the teacher output from the pass that masks $i$ to form $\widetilde\pi_{\phi,bi}$ by Eq.~\eqref{eq:kernel}.
+  \STATE Independently at each valid position, set $d_{bi}=x_{bi}$ with probability $1-\rho_b$, otherwise draw $d_{bi}\sim\widetilde\pi_{\phi,bi}$, where $\rho_b=\rho$ for a fixed rate or $\rho(x_b)$ for the hashed-rate arm.
+  \STATE Sample one time $t_b$ per sequence, stratified across the microbatch on $[10^{-3},1]$. Given $t_b$, independently set each position to $(x_{bi},F)$, $(d_{bi},D)$, or $M$ with probabilities $(1-t_b)^2$, $2t_b(1-t_b)$, and $t_b^2$, respectively.
+  \STATE Run the model once on the resulting states. At masks, read the proposal distribution $g_{bi}$. At drafts, read the review distribution $h_{bi}$ after adding the copy logit to the coordinate for $d_{bi}$ and applying softmax.
+  \STATE Let $M_b,D_b$ index valid masks and drafts in sequence $b$, and $N$ count all valid tokens in the microbatch. Accumulate the gradient of $\displaystyle -\frac{1}{K N}\sum_b\left[\sum_{i\in M_b}\frac{2}{t_b}\log g_{bi}(d_{bi})+\sum_{i\in D_b}\frac{1}{t_b}\log h_{bi}(x_{bi})\right]$.
+\ENDFOR
+\STATE Clip the accumulated gradient, take one AdamW step, and update the EMA weights.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Draft-state sampling with optional repeated review}
+\label{alg:sample}
+\begin{algorithmic}[1]
+\REQUIRE Step count $T\ge1$, redraft strength $\eta\in[0,1]$ ($\eta=0$ gives the default sampler)
+\STATE $z_t\leftarrow M^L$ at $t=1$, with $\Delta=(1-10^{-5})/T$.
+\FOR{$k=1$ \TO $T$}
+  \STATE Set $s=t-\Delta$. Evaluate $g_\theta,h_\theta$ on $z_t$, reusing cached outputs for unchanged sequences.
+  \STATE Set $\sigma=0$ if $t=1$, otherwise $\sigma=\min\{\eta,2s/(1-t)\}$. Set $p_{DF}=\min\{1,\Delta/t+\sigma(1-t)/(2t)\}$.
+  \STATE Initialize $z_s=z_t$. Apply the following updates independently across positions, reading every stage and token from $z_t$ and writing to $z_s$. Use Table~\ref{tab:config}'s sampling distribution for token draws.
+  \STATE For each mask in $z_t$, with probability $1-(s/t)^2$ write $(v,D)$ with $v$ drawn from the proposal.
+  \STATE For each draft in $z_t$, with probability $p_{DF}$ write $(v,F)$ with $v$ drawn from the review.
+  \STATE For each final token $(v,F)$ in $z_t$, with probability $\sigma$ write $(v,D)$.
+  \STATE Advance to $t=s$ with the updated state.
+\ENDFOR
+\STATE Evaluate the heads on the last state. Finalize remaining drafts with the review argmax and remaining masks with the proposal argmax, both over $\V$.
+\RETURN Final token values (at most $T+1$ network evaluations per sequence).
+\end{algorithmic}
+\end{algorithm}
+
+\section{Additional Results}
+\label{app:extra}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/owt_forward_processes.pdf}
+\caption{OpenWebText gen-PPL (left, $\downarrow$) and MAUVE (right, $\uparrow$) against sampling steps for every forward process with the default sampler, beside the baselines. One sampling seed per point. Red curves: copy processes (solid: self re-noise, 1{,}000 samples; dashed and dotted: uniform re-noise $g=0.5$ and $g=2$).}
+\label{fig:owt-fp}
+\end{figure}
+
+At $T=256$ on OpenWebText, increasing redraft strength from $\eta=0.2$ to $0.3$ lowers gen-PPL, but unigram entropy and MAUVE both fall (Figure~\ref{fig:owt-redraft}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/owt_best_with_redraft.pdf}
+\caption{Repeated review by strength on OpenWebText: the $\rho=0.5$ visible arm with redraft $\eta\in\{0.02,0.05,0.1,0.2,0.3\}$ (dashed: no redraft) and ReMDM on the released MDLM at $\eta\in\{0.04,0.1,0.2,0.3\}$, beside MDLM and ProSeCo: gen-PPL, MAUVE and unigram entropy (dotted: data). Redraft $\eta=0.1$ and 0.2: mean of three sampling seeds at $T\le256$; other points one sampling seed. $T=512$ and 1024 were run at $\eta=0.1$ only.}
+\label{fig:owt-redraft}
+\end{figure}
+
+\begin{table}[h]
+\caption{\textbf{Strength sweeps on OpenWebText}, sampling seed 1 (the seed every strength has; Table~\ref{tab:owt} gives multi-seed means). Cells: gen-PPL ($\downarrow$) / unigram entropy / MAUVE ($\uparrow$); data 14.8 / 5.441 / --. Redraft runs on the $\rho=0.5$ visible arm (training seed 0), ReMDM (capped schedule) on the released MDLM.}
+\label{tab:sweep}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+sampler & $\eta$ & $T=32$ & $T=64$ & $T=128$ & $T=256$ \\
+\midrule
+ProSeCo (released) & -- & 118.4 / 5.634 / .006 & 40.8 / 5.541 / .037 & 23.0 / 5.450 / .311 & 16.5 / 5.367 / .602 \\
+\midrule
+ReMDM & 0.04 (published) & 94.6 / 5.579 / .007 & 60.9 / 5.506 / .019 & 42.7 / 5.427 / .067 & 30.7 / 5.335 / .193 \\
+ReMDM & 0.1 & 100.9 / 5.563 / .007 & 60.8 / 5.467 / .015 & 39.8 / 5.354 / .040 & 25.8 / 5.200 / .133 \\
+ReMDM & 0.2 & 140.6 / 5.557 / .005 & 83.6 / 5.433 / .008 & 48.9 / 5.217 / .013 & 23.3 / 4.710 / .021 \\
+ReMDM & 0.3 & 229.5 / 5.588 / .005 & 141.6 / 5.407 / .006 & 58.9 / 4.754 / .007 & 9.1 / 2.998 / .009 \\
+\midrule
+draft-state, no redraft & 0 & 98.4 / 5.575 / .006 & 79.5 / 5.550 / .008 & 70.6 / 5.528 / .012 & 66.7 / 5.509 / .014 \\
+draft-state, redraft & 0.02 & 89.2 / 5.564 / .007 & 65.3 / 5.528 / .013 & 50.4 / 5.488 / .037 & 37.7 / 5.442 / .176 \\
+draft-state, redraft & 0.05 & 79.0 / 5.549 / .009 & 52.9 / 5.502 / .020 & 36.7 / 5.450 / .114 & 26.0 / 5.385 / .458 \\
+draft-state, redraft & 0.1 & 67.1 / 5.530 / .011 & 41.3 / 5.472 / .055 & 27.6 / 5.409 / .354 & 19.6 / 5.335 / .616 \\
+draft-state, redraft & 0.2 & 52.9 / 5.501 / .016 & 31.4 / 5.433 / .181 & 20.9 / 5.356 / .535 & 15.2 / 5.272 / .633 \\
+draft-state, redraft & 0.3 & 45.2 / 5.480 / .034 & 26.5 / 5.403 / .258 & 18.1 / 5.322 / .531 & 13.3 / 5.231 / .585 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Larger budgets and seeds.} At $T=512$ / 1024, redraft $\eta=0.1$ (seed 1) gives 14.8 / 5.258 / .697 and 11.5 / 5.166 / .577 (gen-PPL / entropy / MAUVE) against ProSeCo 13.3 / 5.298 / .653 and 10.9 / 5.221 / .615 and ReMDM at its published settings 21.7 / 5.205 / .345 and 28.7 / 5.368 / .387; $\eta=0.2$ was not run there. Training seeds of the $\rho=0.5$ visible arm at $\eta=0.2$ (seed 0 as the mean of three sampling seeds; seeds 1 and 2 sampling seed 1), gen-PPL at $T=32$ / 64 / 128 / 256: 53.0 / 31.4 / 20.9 / 15.2; 53.4 / 31.5 / 20.9 / 15.3; 53.1 / 31.3 / 21.1 / 15.3; MAUVE at $T=128$: 0.466$\pm$0.061 (three sampling seeds), 0.559, 0.495; validation PPL 58.80 / 58.80 / 58.82. At $\eta=0.1$ the three training seeds give 67.2 / 67.7 / 67.5 at $T=32$.
+
+\begin{table}[h]
+\caption{\textbf{Nucleus sweep on OpenWebText}, sampling seed 1, 5{,}000 samples. Cells: gen-PPL ($\downarrow$) / unigram entropy / MAUVE ($\uparrow$); data 14.8 / 5.441 / --. Draft-state: the $\rho=0.5$ visible arm (training seed 0) with redraft $\eta=0.2$; ReMDM: capped remasking at $\eta=0.04$ on the released MDLM; ProSeCo: released checkpoint. $p=0.9$ is the published protocol and the setting of every other table. Bold: best MAUVE of each model at each $T$.}
+\label{tab:nucleus}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+$p$ & sampler & $T=32$ & $T=64$ & $T=128$ & $T=256$ \\
+\midrule
+0.8  & draft-state, redraft & 32.0 / 5.352 / \textbf{.045} & 20.9 / 5.277 / .201 & 15.3 / 5.185 / .369 & 12.0 / 5.092 / .352 \\
+0.85 & draft-state, redraft & 41.2 / 5.436 / .028 & 25.7 / 5.367 / \textbf{.215} & 18.2 / 5.291 / .500 & 13.8 / 5.208 / .556 \\
+0.9  & draft-state, redraft & 52.9 / 5.501 / .016 & 31.4 / 5.433 / .181 & 20.9 / 5.356 / \textbf{.535} & 15.2 / 5.272 / .633 \\
+0.95 & draft-state, redraft & 75.3 / 5.577 / .011 & 42.6 / 5.511 / .106 & 27.0 / 5.439 / .448 & 18.6 / 5.358 / \textbf{.692} \\
+1.0  & draft-state, redraft & 114.5 / 5.659 / .007 & 65.9 / 5.604 / .027 & 42.1 / 5.546 / .156 & 29.1 / 5.485 / .576 \\
+\midrule
+0.8  & ProSeCo & 60.2 / 5.433 / \textbf{.007} & 24.7 / 5.367 / \textbf{.057} & 15.3 / 5.268 / .255 & 11.4 / 5.170 / .357 \\
+0.85 & ProSeCo & 82.2 / 5.531 / .007 & 30.9 / 5.455 / .052 & 18.4 / 5.362 / \textbf{.325} & 13.6 / 5.273 / .480 \\
+0.9  & ProSeCo & 118.4 / 5.634 / .006 & 40.8 / 5.541 / .037 & 23.0 / 5.450 / .311 & 16.5 / 5.367 / \textbf{.602} \\
+0.95 & ProSeCo & 183.3 / 5.735 / .005 & 57.7 / 5.631 / .024 & 30.4 / 5.538 / .221 & 21.2 / 5.465 / .592 \\
+1.0  & ProSeCo & 339.1 / 5.858 / .005 & 100.6 / 5.736 / .011 & 48.3 / 5.645 / .081 & 32.0 / 5.576 / .382 \\
+\midrule
+0.8  & ReMDM & 32.9 / 5.212 / \textbf{.012} & 22.1 / 5.120 / \textbf{.055} & 15.8 / 4.992 / .125 & 11.4 / 4.829 / .123 \\
+0.85 & ReMDM & 59.1 / 5.450 / .010 & 37.3 / 5.355 / .036 & 25.7 / 5.244 / \textbf{.169} & 17.9 / 5.106 / \textbf{.252} \\
+0.9  & ReMDM & 94.6 / 5.579 / .007 & 60.9 / 5.506 / .019 & 42.7 / 5.427 / .067 & 30.7 / 5.335 / .193 \\
+0.95 & ReMDM & 155.4 / 5.692 / .006 & 106.7 / 5.642 / .008 & 84.6 / 5.602 / .012 & 69.6 / 5.560 / .023 \\
+1.0  & ReMDM & 225.6 / 5.764 / .005 & 174.5 / 5.736 / .006 & 161.2 / 5.730 / .006 & 177.4 / 5.753 / .007 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{\textbf{Review ablations on OpenWebText}, gen-PPL ($\downarrow$) at $T=32$ / $128$, default sampler, one sampling seed. The ablations are grouped per step: one extra network pass per step serves all reviews of that step. \emph{Hide others}: drafts not reviewed in the current step are shown as masks (the roughly $L/T$ drafts reviewed in the same step stay visible to each other). \emph{Randomize own}: all drafts reviewed in the step are replaced together by uniform random tokens. Extra passes are not counted in NFE.}
+\label{tab:ablation}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+Arm & intact & hide others & randomize own \\
+\midrule
+visible, $\rho=0.25$ & 111.4 / 75.4 & 171.6 / 115.9 & 1221.6 / 308.2 \\
+visible, $\rho=0.5$ & 98.4 / 70.6 & 163.8 / 120.3 & 229.7 / 118.7 \\
+visible, $\rho\sim U$ & 102.3 / 72.8 & 197.8 / 177.3 & 105.4 / 91.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reproduction of the baselines.} Under our pipeline, released MDLM gives gen-PPL 60.3 / 54.7 / 52.4 / 51.1 at $T=128$ / 256 / 512 / 1024 (published 61.5 / 55.8 / 53.0 / 51.3), ReMDM 42.7 / 30.7 / 21.7 / 28.7 (42.5 / 30.5 / 21.1 / 28.6; capped remasking at $\eta=0.04$ for $T<1024$, the loop schedule with $\eta=0.02$, $t_{\mathrm{on}}=0.55$, $t_{\mathrm{off}}=0.05$, $\alpha_{\mathrm{on}}=0.9$ at $T=1024$) and ProSeCo 23.0 / 16.5 / 13.3 / 10.9 (23.1 / 16.5 / 13.2 / 10.9); held-out text scores gen-PPL 14.81 and entropy 5.441 (published 14.8 and 5.44); MDLM's validation perplexity bound is 22.92 against 23.21 published. The nucleus filter is computed in bf16 on upstream's tensor shape because its result depends on that precision; an exact float64 nucleus lowers MDLM's gen-PPL at $T=128$ from 60.3 to 42.4, so all compared models use the same setting.
+
+\textbf{Review diagnostics} (OpenWebText, 512 validation blocks, six forward times). Wrong-draft fraction before / after a sampled review / after a greedy review: $\rho=0.25$ on teacher drafts 0.250 / 0.258 / 0.173; $\rho=0.5$ 0.499 / 0.468 / 0.342; $\rho\sim U$ 0.508 / 0.434 / 0.341; on the model's own drafts, $\rho=0.5$ 0.874 / 0.773 / 0.752 and $\rho\sim U$ 0.804 / 0.767 / 0.749. Review temperature on the $\rho=0.5$ arm at $T=32$ / 64 / 128: sampled 98.4 / 79.5 / 70.6 (MAUVE 0.006 / 0.008 / 0.012), temperature 0.5 gives 78.3 / 65.0 / 59.5 (0.007 / 0.010 / 0.012) with entropy falling from 5.575 to 5.489 at $T=32$: a diversity trade.
+
+\textbf{Copy processes.} Drafts start at the true token and are re-noised while in the draft stage. On text8 \citep{mahoney2011text8} from scratch (11M parameters, 10k steps, one seed), uniform re-noise at rate $g=0.5$ improves AR-judge bits/char of samples over MDLM at every NFE (3.61 vs.\ 4.07 at NFE 8) but most of this is sharpening: at a matched distinct-4-gram ratio, MDLM sampled at lower temperature is within 0.06 bits/char. On OpenWebText (fine-tuned from MDLM for 20k steps, one seed each): (a) \emph{self re-noise} ($g=2$; a re-noised draft is a draw from the model's own proposal; trained with a denoising objective, not a bound; 1{,}000 samples) gives gen-PPL 315 / 205 / 158 / 146 at $T=32$ / 64 / 128 / 256, 2.6--3.1$\times$ worse than MDLM, with higher entropy (Figure~\ref{fig:owt-fp}); (b) \emph{uniform re-noise} at $g=0.5$ and $g=2$ (exact bound without a credit term) reaches validation PPL 24.58 and 25.87, close to the control's 23.04, but its samples are no better than MDLM's: gen-PPL 113.2 / 86.0 / 74.2 / 69.0 ($g=0.5$) and 98.8 / 83.7 / 76.2 / 72.9 ($g=2$) at $T=32$--256, MAUVE at most 0.015. Redraft does not help it: at $\eta=0.2$, 110.5 / 84.0 / 72.6 / 67.4 and 95.0 / 79.5 / 73.1 / 68.8. A model trained to undo uniform noise confirms its own tokens on a second look, which again points to plausible wrong drafts as the useful training signal.
+
+\textbf{LM1B from scratch.} Before the teacher formulation, two arms with fixed kernels were trained on LM1B \citep{chelba2013lm1b} for 1M steps at batch 512 (MDLM's recipe, one seed each): uniform wrong drafts and a spiked kernel with $P(d_i=x_i)=0.5$. Test PPL bounds were 31.57 and 33.63 against MDLM's published 27.04. Spiked beat uniform at 8 and 16 NFE in gen-PPL (466 vs.\ 595 and 355 vs.\ 379; three sampling seeds) and was level from 32.
+
+\textbf{DNA and codons.} On hg38 at $T=256$, redraft with $\eta=0.1$ brings judge bits per base down to the held-out value, even as the 6-mer spectrum moves farther from held-out DNA and its entropy falls (Figure~\ref{fig:dna}). On codons at the same budget, 80\% of genes from the visible arm with one review per draft are well formed, yet their mean length is only 161 codons, compared with 512 in held-out genes (Figure~\ref{fig:codon}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/bio_dna_quality_vs_steps.pdf}
+\caption{hg38 DNA: judge bits/bp, 6-mer JS, GC-content Wasserstein distance and 6-mer entropy against sampling steps; mean $\pm$ sd over three sampling seeds. Dotted: held-out data. Judge bits below the data value accompany rising JS and falling entropy, i.e.\ collapse.}
+\label{fig:dna}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/bio_codon_quality_vs_steps.pdf}
+\caption{Human codon sequences: judge bits per codon, well-formed share, mean gene length and pairwise identity against sampling steps; mean $\pm$ sd over three sampling seeds. Dotted: held-out data.}
+\label{fig:codon}
+\end{figure}
+
+\end{document}

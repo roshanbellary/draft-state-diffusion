@@ -1,0 +1,39 @@
+# Stage 1 of the codon experiment: MDLM trained from scratch (branch bio-modalities).
+# It is the initialisation, the frozen teacher and the baseline of every stage-2 arm
+# (td_codon_*.yaml). Upstream layout: the head includes the mask logit (SUBS sets it to -inf),
+# as dsd.draft_samplers and dsd.upstream_samplers require. Sizes and steps: set from the pilot.
+model:
+  num_classes: 67
+  seq_len: 1024
+  time_conditioning: false
+  backbone:
+    vocab_size: 68
+    out_dim: 68
+    hidden_size: 384
+    cond_dim: 128
+    n_blocks: 6
+    n_heads: 6
+    dropout: 0.1
+dataset: codon
+data_dir: data/codon
+out_dir: checkpoints/mdlm_codon
+seed: 0
+device: auto
+amp: true
+batch_size: 64
+grad_accum: 1
+max_steps: 30000              # pilot sets this
+lr: 3.0e-4
+lr_schedule: constant
+warmup_steps: 1000
+weight_decay: 0.0
+betas: [0.9, 0.999]
+grad_clip: 1.0
+ema_decay: 0.999              # short run: 0.9999 would lag the weights for most of it
+log_every: 100
+eval_every: 500               # validation bound (EMA weights) every 500 steps
+save_every: 500
+val_blocks: 0
+eval_batch_size: 64
+final_eval_blocks: 0
+select_best: true             # best validation bound; test only in the final report

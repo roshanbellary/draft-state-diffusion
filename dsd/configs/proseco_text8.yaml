@@ -1,0 +1,45 @@
+# ProSeCo on text8 -- real configuration (NOT yet run at this scale).
+# Everything outside the "ProSeCo options" block is identical to
+# mdlm_text8.yaml (fairness rule: same backbone, optimizer, batch, steps,
+# EMA; tests/test_proseco.py checks this). Each step costs about 2x an MDLM
+# step (two forward and two backward passes); see docs/proseco.md.
+# batch_size / max_steps are placeholders until the throughput pilot.
+model:
+  seq_len: 256
+  time_conditioning: false    # upstream default
+  backbone:
+    hidden_size: 768
+    cond_dim: 128
+    n_blocks: 12
+    n_heads: 12
+    dropout: 0.1
+  # --- ProSeCo options (upstream OpenWebText recipe, scripts/train_owt_mdlm_corrector.sh) ---
+  sampling_eps_training: 0.1                  # "min_t"; needs a search on text8
+  mdlm_loss_weight: 1.0
+  corrector_loss_weight: 1.0
+  use_weighted_corrector_loss: true           # 1/t on the corrector term
+  corrector_loss_errors_upweighted: true      # paper Eq. 11; needs a search on text8
+  use_argmax_for_corrector: true
+  use_model_outputs_as_corrector_input: true  # draft = first-pass argmax at every position
+  corrector_training_start_step: 0
+out_dir: checkpoints/proseco_text8
+seed: 0
+device: auto
+amp: true
+batch_size: 512
+max_steps: 1000000
+lr: 3.0e-4
+lr_schedule: constant         # `cosine` gives the MD4-style decay (brainstorming/07)
+warmup_steps: 2500
+weight_decay: 0.0
+betas: [0.9, 0.999]
+grad_clip: 1.0
+ema_decay: 0.9999
+random_offset: true
+log_every: 100
+eval_every: 10000
+save_every: 2000              # refresh last.pt between evaluations
+val_blocks: 2000              # evenly spaced val blocks for checkpoint selection
+eval_batch_size: 500
+final_eval_blocks: 0          # 0 = full val and test in report.json
+select_metric: mdlm_nelbo     # mdlm_nelbo | corrector_loss | total_loss (docs/proseco.md)

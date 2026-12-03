@@ -1,0 +1,22 @@
+{
+ "83t6wi4m": {"tags": ["pilot", "diagnostic"], "group": "E0-pilots", "notes": "Pilot on 4,000 validation blocks; not part of the E0 table."},
+ "iiz4q7s0": {"tags": ["pilot", "diagnostic"], "group": "E0-pilots", "notes": "Pilot with 1,000 samples; not part of the E0 table."},
+ "iplhltv2": {"tags": ["pilot", "diagnostic", "superseded"], "group": "E0-pilots", "notes": "Pilot with 256 samples, sampled before the nucleus fix; not part of the E0 table."},
+ "76p3lmz9": {"tags": ["pilot", "diagnostic", "superseded"], "group": "E0-pilots", "notes": "Pilot with 256 samples, sampled before the nucleus fix; not part of the E0 table."},
+ "28pduags": {"tags": ["pilot", "diagnostic"], "group": "E0-pilots", "notes": "Pilot with 256 samples; not part of the E0 table."},
+ "q54vla27": {"tags": ["pilot", "diagnostic"], "group": "E0-pilots", "notes": "Pilot with 256 samples, exact float64 nucleus; not part of the E0 table."},
+ "11j0qu46": {"tags": ["pilot", "diagnostic"], "group": "E0-pilots", "notes": "Pilot with 256 samples, no nucleus filter (p = 1); not part of the E0 table."},
+ "6c93g44e": {"tags": ["pilot", "diagnostic"], "group": "E0-pilots", "notes": "Pilot with 256 samples; nucleus with an element-by-element bf16 running sum (hypothesis test); not part of the E0 table."},
+ "6w6wzt3k": {"tags": ["pilot", "diagnostic"], "group": "E0-pilots", "notes": "Pilot with 256 samples; nucleus with an element-by-element bf16 running sum (hypothesis test); not part of the E0 table."},
+ "t46ci6ub": {"tags": ["superseded"], "group": "E0-superseded", "name": "owt-mdlm-SUPERSEDED-T32-512-b128-seed1", "notes": "Superseded: sampled before the nucleus fix. The bf16 cumulative sum of upstream's nucleus filter depends on the number of rows per call, so these numbers depended on batch size and step count. Rerun as the e0-tagged runs."},
+ "jyni5g16": {"tags": ["superseded"], "group": "E0-superseded", "name": "owt-mdlm-SUPERSEDED-T1024-b128-seed1", "notes": "Superseded: sampled before the nucleus fix. The bf16 cumulative sum of upstream's nucleus filter depends on the number of rows per call, so these numbers depended on batch size and step count. Rerun as the e0-tagged runs."},
+ "s3ofzune": {"tags": ["superseded", "cancelled"], "group": "E0-superseded", "name": "owt-remdm-SUPERSEDED-T32-512-b128-seed1", "notes": "Superseded: sampled before the nucleus fix (see the MDLM superseded runs). Shows as crashed because its SLURM job 10727326 was cancelled deliberately when the problem was found; not a software failure."},
+ "0nrov02h": {"tags": ["superseded", "cancelled"], "group": "E0-superseded", "name": "owt-remdm-SUPERSEDED-T1024-b128-seed1", "notes": "Superseded: sampled before the nucleus fix (see the MDLM superseded runs). Shows as crashed because its SLURM job 10727327 was cancelled deliberately when the problem was found; not a software failure."},
+ "fq1dmzp6": {"tags": ["e0"], "group": "E0", "name": "owt-bound-mdlm-official-full-valid"},
+ "gogfqxcc": {"tags": ["e0"], "group": "E0", "name": "owt-bound-proseco-official-full-valid"},
+ "hmlx0zxi": {"tags": ["e0"], "group": "E0", "name": "owt-data-row-n5000"},
+ "hn9p6u9t": {"tags": ["e0"], "group": "E0", "name": "owt-proseco-nucleus_upstream-p0.9-T32-512-b128-seed1"},
+ "or9fj27f": {"tags": ["e0"], "group": "E0", "name": "owt-proseco-nucleus_upstream-p0.9-T1024-b128-seed1"},
+ "ex7u62ls": {"tags": ["e0"], "group": "E0", "name": "owt-mdlm-nucleus_upstream-p0.9-T32-512-b128-seed1"},
+ "pzzp7kz5": {"tags": ["e0"], "group": "E0", "name": "owt-mdlm-nucleus_upstream-p0.9-T1024-b128-seed1"}
+}

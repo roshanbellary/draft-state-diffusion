@@ -1,0 +1,45 @@
+step   16400  train_uncorrected_bits 7.8343  mask_term 4.4295  draft_term 1.0008  bound_bits 7.8343  lr 1.00e-04  0.50 it/s
+step   16500  train_uncorrected_bits 7.8424  mask_term 4.4362  draft_term 0.9997  bound_bits 7.8424  lr 1.00e-04  0.50 it/s
+step   16600  train_uncorrected_bits 7.8475  mask_term 4.4405  draft_term 0.9990  bound_bits 7.8475  lr 1.00e-04  0.50 it/s
+step   16700  train_uncorrected_bits 7.8461  mask_term 4.4387  draft_term 0.9998  bound_bits 7.8461  lr 1.00e-04  0.50 it/s
+step   16800  train_uncorrected_bits 7.8510  mask_term 4.4439  draft_term 0.9980  bound_bits 7.8510  lr 1.00e-04  0.50 it/s
+step   16900  train_uncorrected_bits 7.8346  mask_term 4.4333  draft_term 0.9973  bound_bits 7.8346  lr 1.00e-04  0.50 it/s
+step   17000  train_uncorrected_bits 7.8440  mask_term 4.4382  draft_term 0.9988  bound_bits 7.8440  lr 1.00e-04  0.50 it/s
+step   17100  train_uncorrected_bits 7.8321  mask_term 4.4296  draft_term 0.9992  bound_bits 7.8321  lr 1.00e-04  0.49 it/s
+step   17200  train_uncorrected_bits 7.8458  mask_term 4.4378  draft_term 1.0005  bound_bits 7.8458  lr 1.00e-04  0.50 it/s
+step   17300  train_uncorrected_bits 7.8508  mask_term 4.4411  draft_term 1.0006  bound_bits 7.8508  lr 1.00e-04  0.50 it/s
+step   17400  train_uncorrected_bits 7.8435  mask_term 4.4376  draft_term 0.9991  bound_bits 7.8435  lr 1.00e-04  0.50 it/s
+step   17500  train_uncorrected_bits 7.8467  mask_term 4.4387  draft_term 1.0002  bound_bits 7.8467  lr 1.00e-04  0.50 it/s
+step   17600  train_uncorrected_bits 7.8435  mask_term 4.4376  draft_term 0.9991  bound_bits 7.8435  lr 1.00e-04  0.49 it/s
+step   17700  train_uncorrected_bits 7.8395  mask_term 4.4353  draft_term 0.9987  bound_bits 7.8395  lr 1.00e-04  0.50 it/s
+step   17800  train_uncorrected_bits 7.8271  mask_term 4.4310  draft_term 0.9943  bound_bits 7.8271  lr 1.00e-04  0.50 it/s
+step   17900  train_uncorrected_bits 7.8518  mask_term 4.4443  draft_term 0.9981  bound_bits 7.8518  lr 1.00e-04  0.50 it/s
+step   18000  train_uncorrected_bits 7.8426  mask_term 4.4384  draft_term 0.9977  bound_bits 7.8426  lr 1.00e-04  0.50 it/s
+step   18000  monitor_valid_nelbo(ema) 7.6736  (monitor only, no selection)
+step   18100  train_uncorrected_bits 7.8307  mask_term 4.4305  draft_term 0.9973  bound_bits 7.8307  lr 1.00e-04  0.50 it/s
+step   18200  train_uncorrected_bits 7.8373  mask_term 4.4361  draft_term 0.9964  bound_bits 7.8373  lr 1.00e-04  0.50 it/s
+step   18300  train_uncorrected_bits 7.8388  mask_term 4.4357  draft_term 0.9977  bound_bits 7.8388  lr 1.00e-04  0.50 it/s
+step   18400  train_uncorrected_bits 7.8422  mask_term 4.4392  draft_term 0.9966  bound_bits 7.8422  lr 1.00e-04  0.50 it/s
+step   18500  train_uncorrected_bits 7.8523  mask_term 4.4444  draft_term 0.9983  bound_bits 7.8523  lr 1.00e-04  0.50 it/s
+step   18600  train_uncorrected_bits 7.8382  mask_term 4.4375  draft_term 0.9955  bound_bits 7.8382  lr 1.00e-04  0.49 it/s
+step   18700  train_uncorrected_bits 7.8347  mask_term 4.4341  draft_term 0.9965  bound_bits 7.8347  lr 1.00e-04  0.50 it/s
+step   18800  train_uncorrected_bits 7.8347  mask_term 4.4358  draft_term 0.9947  bound_bits 7.8347  lr 1.00e-04  0.50 it/s
+step   18900  train_uncorrected_bits 7.8291  mask_term 4.4294  draft_term 0.9973  bound_bits 7.8291  lr 1.00e-04  0.50 it/s
+step   19000  train_uncorrected_bits 7.8404  mask_term 4.4371  draft_term 0.9975  bound_bits 7.8404  lr 1.00e-04  0.50 it/s
+step   19100  train_uncorrected_bits 7.8318  mask_term 4.4337  draft_term 0.9949  bound_bits 7.8318  lr 1.00e-04  0.49 it/s
+step   19200  train_uncorrected_bits 7.8430  mask_term 4.4366  draft_term 0.9998  bound_bits 7.8430  lr 1.00e-04  0.50 it/s
+step   19300  train_uncorrected_bits 7.8387  mask_term 4.4368  draft_term 0.9966  bound_bits 7.8387  lr 1.00e-04  0.50 it/s
+step   19400  train_uncorrected_bits 7.8364  mask_term 4.4335  draft_term 0.9983  bound_bits 7.8364  lr 1.00e-04  0.50 it/s
+step   19500  train_uncorrected_bits 7.8376  mask_term 4.4358  draft_term 0.9968  bound_bits 7.8376  lr 1.00e-04  0.50 it/s
+step   19600  train_uncorrected_bits 7.8389  mask_term 4.4369  draft_term 0.9966  bound_bits 7.8389  lr 1.00e-04  0.49 it/s
+step   19700  train_uncorrected_bits 7.8416  mask_term 4.4375  draft_term 0.9979  bound_bits 7.8416  lr 1.00e-04  0.50 it/s
+step   19800  train_uncorrected_bits 7.8484  mask_term 4.4401  draft_term 1.0001  bound_bits 7.8484  lr 1.00e-04  0.50 it/s
+step   19900  train_uncorrected_bits 7.8339  mask_term 4.4334  draft_term 0.9967  bound_bits 7.8339  lr 1.00e-04  0.50 it/s
+step   20000  train_uncorrected_bits 7.8411  mask_term 4.4386  draft_term 0.9964  bound_bits 7.8411  lr 1.00e-04  0.50 it/s
+step   20000  monitor_valid_nelbo(ema) 7.6715  (monitor only, no selection)
+selected step 20000: valid_nelbo_bpc 7.7252 -> /work/dsd/checkpoints/owt_copy/self_g2/report.json
+train report found Mon Nov 30 08:04:01 UTC 2026
+EVAL DONE Mon Nov 30 08:31:33 UTC 2026
+ALL DONE Mon Nov 30 08:31:33 UTC 2026
+
+[status=completed exit=0 pid=cfde76e5-6844-5811-a942-482e1e190175.mk-output-256000.mk-check-175f85a3]

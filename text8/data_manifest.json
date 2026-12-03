@@ -1,0 +1,82 @@
+{
+  "dataset": "text8",
+  "source_url": "http://mattmahoney.net/dc/text8.zip",
+  "source_zip_sha256": "a6640522afe85d1963ad56c05b0ede0a0c000dddc9671758a6cc09b7a38e5232",
+  "source_zip_bytes": 31344016,
+  "raw_sha256": "6e890197040d37d85beb962ae1f041ff1d9a9ca8d20c7d99c85027eebf51dca7",
+  "raw_chars": 100000000,
+  "vocab": "abcdefghijklmnopqrstuvwxyz ",
+  "vocab_size": 27,
+  "id_mapping": "ids 0..25 = 'a'..'z', id 26 = ' '",
+  "split": "contiguous, in file order: train | val | test",
+  "seq_len": 256,
+  "blocks": "non-overlapping contiguous windows within each split; incomplete tail dropped",
+  "storage": "uint8 .npy of token ids, one file per split, in the (gitignored) data dir",
+  "splits": {
+    "train": {
+      "chars": 90000000,
+      "char_range": [
+        0,
+        90000000
+      ],
+      "num_blocks": 351562,
+      "dropped_tail_chars": 128,
+      "npy_sha256": "6337f0a05c4e76533f22f3fa59920d40e752353c83cd96fede7857f26019b8a4",
+      "unigram_entropy_bits": 4.12358521168333,
+      "unigram_entropy_bits_blocks": 4.123585244239676
+    },
+    "val": {
+      "chars": 5000000,
+      "char_range": [
+        90000000,
+        95000000
+      ],
+      "num_blocks": 19531,
+      "dropped_tail_chars": 64,
+      "npy_sha256": "00ab9aaae0fc103f176adcf7ce4ebdb386df0616486a29131da88f479d6e1918",
+      "unigram_entropy_bits": 4.120414662504338,
+      "unigram_entropy_bits_blocks": 4.120415341999628
+    },
+    "test": {
+      "chars": 5000000,
+      "char_range": [
+        95000000,
+        100000000
+      ],
+      "num_blocks": 19531,
+      "dropped_tail_chars": 64,
+      "npy_sha256": "696c99cc70ba96f75352df5c93ff76c1f7919cafb265fb54e99e22571f2f8ed7",
+      "unigram_entropy_bits": 4.124258947542893,
+      "unigram_entropy_bits_blocks": 4.124258872410559
+    }
+  },
+  "train_unigram_probs": [
+    0.06609706666666666,
+    0.0123772,
+    0.027751022222222223,
+    0.028410144444444445,
+    0.1065760111111111,
+    0.019403777777777777,
+    0.016366666666666668,
+    0.036826444444444446,
+    0.06534365555555556,
+    0.0016561555555555556,
+    0.004890933333333333,
+    0.03335433333333333,
+    0.020893711111111112,
+    0.06581294444444444,
+    0.06528603333333333,
+    0.016449633333333335,
+    0.0008685666666666666,
+    0.0550723,
+    0.053863633333333334,
+    0.06952173333333334,
+    0.02157458888888889,
+    0.010051377777777778,
+    0.012710788888888888,
+    0.0029384,
+    0.012203688888888889,
+    0.0036797555555555554,
+    0.17001943333333333
+  ]
+}

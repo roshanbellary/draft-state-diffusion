@@ -1,0 +1,427 @@
+{
+ "dna": {
+  "select": "kmer_js_6",
+  "higher_better": false,
+  "rows": {
+   "16": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "kmer_js_6": 0.007869590208644008,
+     "kmer_js_6_sd": 0.00012172691189292514,
+     "judge_bits_all": 1.8996584532627214,
+     "kmer_entropy_6": 11.621891040967647,
+     "gc_w1": 0.013548026698896326
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "kmer_js_6": 0.008830717526769652,
+     "kmer_js_6_sd": 0.00016559751648207954,
+     "judge_bits_all": 1.9089604757415752,
+     "kmer_entropy_6": 11.626025512128328,
+     "gc_w1": 0.014349516017440236
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.2,
+     "kmer_js_6": 0.007346888477853118,
+     "kmer_js_6_sd": 0.00023060332436621993,
+     "judge_bits_all": 1.8862417417112738,
+     "kmer_entropy_6": 11.603430786691229,
+     "gc_w1": 0.006663378971386739
+    },
+    "mdlm_best": {
+     "model": "mdlm_stage1",
+     "eta": 0.05,
+     "kmer_js_6": 0.008366468175465373,
+     "kmer_js_6_sd": 3.8703804117404755e-05,
+     "judge_bits_all": 1.9042311729087185,
+     "kmer_entropy_6": 11.645505938990874,
+     "gc_w1": 0.01281431003334634
+    }
+   },
+   "32": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "kmer_js_6": 0.006391767506113112,
+     "kmer_js_6_sd": 0.0002491767357796715,
+     "judge_bits_all": 1.8755501660052687,
+     "kmer_entropy_6": 11.595274338711343,
+     "gc_w1": 0.008791097778707064
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "kmer_js_6": 0.007155114866976768,
+     "kmer_js_6_sd": 9.103906904194923e-05,
+     "judge_bits_all": 1.884793815979113,
+     "kmer_entropy_6": 11.595202076388562,
+     "gc_w1": 0.0077984577412404145
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.1,
+     "kmer_js_6": 0.005840103058127675,
+     "kmer_js_6_sd": 0.00029951256891787184,
+     "judge_bits_all": 1.850268018975233,
+     "kmer_entropy_6": 11.557781594255717,
+     "gc_w1": 0.008927964714779265
+    },
+    "mdlm_best": {
+     "model": "mdlm_stage1",
+     "eta": 0.0,
+     "kmer_js_6": 0.0061689990520177465,
+     "kmer_js_6_sd": 0.00019251140666690656,
+     "judge_bits_all": 1.874513750274976,
+     "kmer_entropy_6": 11.608400160746813,
+     "gc_w1": 0.007315090650794148
+    }
+   },
+   "64": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "kmer_js_6": 0.004955137171265345,
+     "kmer_js_6_sd": 0.00034105879672370474,
+     "judge_bits_all": 1.8481394369155169,
+     "kmer_entropy_6": 11.579328973717475,
+     "gc_w1": 0.005506898713028392
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "kmer_js_6": 0.0058271741505924205,
+     "kmer_js_6_sd": 0.00042062699730946164,
+     "judge_bits_all": 1.8645173313561827,
+     "kmer_entropy_6": 11.579182536251457,
+     "gc_w1": 0.007036931551713359
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "kmer_js_6": 0.004955137171265345,
+     "kmer_js_6_sd": 0.00034105879672370474,
+     "judge_bits_all": 1.8481394369155169,
+     "kmer_entropy_6": 11.579328973717475,
+     "gc_w1": 0.005506898713028392
+    },
+    "mdlm_best": {
+     "model": "mdlm_stage1",
+     "eta": 0.0,
+     "kmer_js_6": 0.004675620702360447,
+     "kmer_js_6_sd": 0.0002384559971664388,
+     "judge_bits_all": 1.8491246020421386,
+     "kmer_entropy_6": 11.586861551196103,
+     "gc_w1": 0.00453290778808716
+    }
+   },
+   "128": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "kmer_js_6": 0.00449983664662372,
+     "kmer_js_6_sd": 7.249294637818042e-05,
+     "judge_bits_all": 1.8357297654729337,
+     "kmer_entropy_6": 11.568878112357615,
+     "gc_w1": 0.007174131417922502
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "kmer_js_6": 0.00514310937418077,
+     "kmer_js_6_sd": 0.000245218411366703,
+     "judge_bits_all": 1.8468664944327127,
+     "kmer_entropy_6": 11.567240394401336,
+     "gc_w1": 0.007123275912044564
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "kmer_js_6": 0.00449983664662372,
+     "kmer_js_6_sd": 7.249294637818042e-05,
+     "judge_bits_all": 1.8357297654729337,
+     "kmer_entropy_6": 11.568878112357615,
+     "gc_w1": 0.007174131417922502
+    },
+    "mdlm_best": {
+     "model": "mdlm_stage1",
+     "eta": 0.0,
+     "kmer_js_6": 0.004082159317059602,
+     "kmer_js_6_sd": 0.000229038078584308,
+     "judge_bits_all": 1.8313133132954438,
+     "kmer_entropy_6": 11.584022852698382,
+     "gc_w1": 0.004093850310571952
+    }
+   },
+   "256": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "kmer_js_6": 0.00399259526465081,
+     "kmer_js_6_sd": 0.00034520036946608705,
+     "judge_bits_all": 1.8254722352915753,
+     "kmer_entropy_6": 11.57385587151999,
+     "gc_w1": 0.005503516401149086
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "kmer_js_6": 0.004327524067446495,
+     "kmer_js_6_sd": 0.00025851144212775656,
+     "judge_bits_all": 1.8303084408010666,
+     "kmer_entropy_6": 11.56386221054016,
+     "gc_w1": 0.007098376906552236
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "kmer_js_6": 0.00399259526465081,
+     "kmer_js_6_sd": 0.00034520036946608705,
+     "judge_bits_all": 1.8254722352915753,
+     "kmer_entropy_6": 11.57385587151999,
+     "gc_w1": 0.005503516401149086
+    },
+    "mdlm_best": {
+     "model": "mdlm_stage1",
+     "eta": 0.0,
+     "kmer_js_6": 0.0032628745212988906,
+     "kmer_js_6_sd": 6.683733134814548e-05,
+     "judge_bits_all": 1.8074757288753365,
+     "kmer_entropy_6": 11.572693584704263,
+     "gc_w1": 0.004261699701086569
+    }
+   }
+  },
+  "data": {
+   "kmer_js_6": 0.0025130240436928115,
+   "judge_bits_all": 1.6448540424462408,
+   "kmer_entropy_6": 11.540213149934882,
+   "gc_w1": 0.008892793564751127
+  }
+ },
+ "codon": {
+  "select": "well_formed",
+  "higher_better": true,
+  "rows": {
+   "16": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "well_formed": 0.3743489583333333,
+     "well_formed_sd": 0.014381980491129246,
+     "length_mean": 15.5234375,
+     "pairwise_identity": 0.10659163311475646,
+     "codon_usage_js": 0.029129679183795137,
+     "judge_bits_content": 4.304149533566185
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "well_formed": 0.0,
+     "well_formed_sd": 0.0,
+     "length_mean": 17.205078125,
+     "pairwise_identity": 0.017197511774888406,
+     "codon_usage_js": 0.012378658242007838,
+     "judge_bits_content": 4.455670783936512
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.05,
+     "well_formed": 0.3912760416666667,
+     "well_formed_sd": 0.022571531019999633,
+     "length_mean": 15.231770833333334,
+     "pairwise_identity": 0.09594001627156089,
+     "codon_usage_js": 0.028648665460563428,
+     "judge_bits_content": 4.1591278354620345
+    },
+    "mdlm_best": {
+     "model": "mdlm_control",
+     "eta": 0.2,
+     "well_formed": 0.224609375,
+     "well_formed_sd": 0.01390244564066577,
+     "length_mean": 19.038411458333332,
+     "pairwise_identity": 0.053977300521284986,
+     "codon_usage_js": 0.03528776871410345,
+     "judge_bits_content": 4.271651141117521
+    }
+   },
+   "32": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "well_formed": 0.5638020833333334,
+     "well_formed_sd": 0.0208129783374294,
+     "length_mean": 31.736979166666668,
+     "pairwise_identity": 0.058661987745443366,
+     "codon_usage_js": 0.016528931653745967,
+     "judge_bits_content": 4.68138749448796
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "well_formed": 0.0,
+     "well_formed_sd": 0.0,
+     "length_mean": 37.260416666666664,
+     "pairwise_identity": 0.023642386040719842,
+     "codon_usage_js": 0.011585251528099102,
+     "judge_bits_content": 4.574737414790434
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.05,
+     "well_formed": 0.587890625,
+     "well_formed_sd": 0.0229993772560621,
+     "length_mean": 28.897135416666668,
+     "pairwise_identity": 0.06583501549629779,
+     "codon_usage_js": 0.01866929903790615,
+     "judge_bits_content": 4.430007629997514
+    },
+    "mdlm_best": {
+     "model": "mdlm_control",
+     "eta": 0.2,
+     "well_formed": 0.7897135416666666,
+     "well_formed_sd": 0.003682847818679935,
+     "length_mean": 41.283854166666664,
+     "pairwise_identity": 0.05184183175902036,
+     "codon_usage_js": 0.01784831678420441,
+     "judge_bits_content": 4.762913127826323
+    }
+   },
+   "64": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "well_formed": 0.6842447916666666,
+     "well_formed_sd": 0.016132176684067533,
+     "length_mean": 53.069661458333336,
+     "pairwise_identity": 0.04516307261210812,
+     "codon_usage_js": 0.010304567694147176,
+     "judge_bits_content": 4.926175465146419
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "well_formed": 0.01171875,
+     "well_formed_sd": 0.0027621358640099515,
+     "length_mean": 74.93033854166667,
+     "pairwise_identity": 0.024565194390345435,
+     "codon_usage_js": 0.007546061943929437,
+     "judge_bits_content": 4.967928730953038
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.05,
+     "well_formed": 0.7174479166666666,
+     "well_formed_sd": 0.014470124199800045,
+     "length_mean": 56.875651041666664,
+     "pairwise_identity": 0.0453696987810945,
+     "codon_usage_js": 0.010263173056977588,
+     "judge_bits_content": 4.68596201154287
+    },
+    "mdlm_best": {
+     "model": "mdlm_control",
+     "eta": 0.2,
+     "well_formed": 0.9173177083333334,
+     "well_formed_sd": 0.005126307209643106,
+     "length_mean": 82.423828125,
+     "pairwise_identity": 0.03470930397795251,
+     "codon_usage_js": 0.009876015566681298,
+     "judge_bits_content": 5.11186073360174
+    }
+   },
+   "128": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "well_formed": 0.7662760416666666,
+     "well_formed_sd": 0.02200097037593203,
+     "length_mean": 94.57747395833333,
+     "pairwise_identity": 0.030925484849627514,
+     "codon_usage_js": 0.005705413164693085,
+     "judge_bits_content": 5.176887303813904
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "well_formed": 0.115234375,
+     "well_formed_sd": 0.004219232225525951,
+     "length_mean": 137.087890625,
+     "pairwise_identity": 0.020374109752291193,
+     "codon_usage_js": 0.004031754509156439,
+     "judge_bits_content": 5.051506929152917
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.05,
+     "well_formed": 0.8001302083333334,
+     "well_formed_sd": 0.011313897914702322,
+     "length_mean": 92.31575520833333,
+     "pairwise_identity": 0.03011825072648158,
+     "codon_usage_js": 0.006689793391511242,
+     "judge_bits_content": 4.903144346796277
+    },
+    "mdlm_best": {
+     "model": "mdlm_control",
+     "eta": 0.2,
+     "well_formed": 0.9537760416666666,
+     "well_formed_sd": 0.012179874305904758,
+     "length_mean": 153.125,
+     "pairwise_identity": 0.024577694667371586,
+     "codon_usage_js": 0.0052157226113105715,
+     "judge_bits_content": 5.243582296601137
+    }
+   },
+   "256": {
+    "draft_default": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.0,
+     "well_formed": 0.80078125,
+     "well_formed_sd": 0.025315393353155705,
+     "length_mean": 161.36263020833334,
+     "pairwise_identity": 0.024170000908956987,
+     "codon_usage_js": 0.003171585055424031,
+     "judge_bits_content": 5.245843761492627
+    },
+    "mdlm_default": {
+     "model": "mdlm_control",
+     "eta": 0.0,
+     "well_formed": 0.3795572916666667,
+     "well_formed_sd": 0.026748227323143407,
+     "length_mean": 222.478515625,
+     "pairwise_identity": 0.01789862211718929,
+     "codon_usage_js": 0.002054762591001975,
+     "judge_bits_content": 5.214424176026417
+    },
+    "draft_best": {
+     "model": "teacher_visible_rho050",
+     "eta": 0.05,
+     "well_formed": 0.8333333333333334,
+     "well_formed_sd": 0.0024359748611809512,
+     "length_mean": 154.1328125,
+     "pairwise_identity": 0.023634814269302976,
+     "codon_usage_js": 0.0048575175465302356,
+     "judge_bits_content": 4.879387835923505
+    },
+    "mdlm_best": {
+     "model": "mdlm_control",
+     "eta": 0.05,
+     "well_formed": 0.9388020833333334,
+     "well_formed_sd": 0.0033196741624953027,
+     "length_mean": 232.64518229166666,
+     "pairwise_identity": 0.018505522673216063,
+     "codon_usage_js": 0.0024088642299048293,
+     "judge_bits_content": 5.2338699591903906
+    }
+   }
+  },
+  "data": {
+   "well_formed": 0.880859375,
+   "length_mean": 511.58984375,
+   "pairwise_identity": 0.014916027709767642,
+   "codon_usage_js": 0.0002364638634607285,
+   "judge_bits_content": 5.316417615220416
+  }
+ }
+}

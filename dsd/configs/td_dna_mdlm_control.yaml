@@ -1,0 +1,47 @@
+# Stage 2 of the dna experiment (branch bio-modalities), arm: mdlm_control.
+# Fine-tuned from the stage-1 MDLM (checkpoints/mdlm_dna/best.pt, EMA), which is also the frozen
+# teacher. The three td_dna_*.yaml must stay identical except model.arm and out_dir (a test checks
+# this): mdlm_control = plain MDLM continued for the same steps; teacher_visible_rho050 = the OWT
+# winner (teacher drafts, visible tag, rho = 0.5); teacher_hidden_rho050 = its draft-tag control.
+model:
+  arm: mdlm
+  draft_source: teacher   # unused by arm = mdlm
+  rho: 0.5
+  rho_dist: fixed
+  partition: hash
+  mask_id: 5
+  seq_len: 1024
+  pad_id: null            # every position is scored (codons: padding encodes gene length)
+  time_conditioning: false
+  backbone:
+    vocab_size: 6
+    out_dim: 6
+    hidden_size: 512
+    cond_dim: 128
+    n_blocks: 8
+    n_heads: 8
+    dropout: 0.0
+init_from:
+  path: checkpoints/mdlm_dna/best.pt
+  use_ema: true
+teacher: null             # null = the init_from checkpoint
+dataset: dna
+data_dir: data/dna
+select_best: false        # final.pt = EMA weights at the last step, as on OWT
+out_dir: checkpoints/td_dna_mdlm_control
+seed: 0
+device: auto
+amp: true
+batch_size: 64
+grad_accum: 1
+max_steps: 10000          # pilot sets this; the same for all three arms
+lr: 1.0e-4
+warmup_steps: 500
+ema_decay: 0.999
+grad_clip: 1.0
+log_every: 100
+eval_every: 500           # validation bound (EMA weights) every 500 steps
+save_every: 500
+val_blocks: 512
+eval_batch_size: 64
+final_eval_blocks: 4096

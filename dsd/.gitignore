@@ -1,0 +1,15 @@
+# checkpoints, run outputs and caches stay out of git
+/checkpoints/
+/results/
+__pycache__/
+.pytest_cache/
+*.pyc
+.parity_cache/
+/data/
+wandb/
+
+# scratch for the ProSeCo slowdown investigation (sbatch files, GPU run outputs)
+/.proseco_investigation/
+
+# upstream source snapshots fetched by scripts/parity_blockgen.py (not vendored: no license file)
+/.upstream/

@@ -1,0 +1,43 @@
+# Draft-state diffusion on LM1B, spike_half draft kernel (no teacher). See docs/draft_lm1b.md.
+# Backbone = MDLM `model=small` (12 layers, 768 wide, 12 heads, cond_dim 128). The ONLY
+# architectural difference from MDLM is the input embedding: 2V+1 = 61045 rows
+# (finals, drafts, mask) instead of upstream's V (which reuses [MASK]=103 as the mask);
+# the V-way output head is the same shape as upstream's.
+# Data and optimisation follow MDLM `data=lm1b` (bert-base-uncased, one sentence per
+# 128-token padded example, loss over non-pad tokens) and its defaults (AdamW 3e-4,
+# no weight decay, 2500 warmup then constant, clip 1.0, EMA 0.9999, global batch 512,
+# 1M steps, dropout 0.1, bf16, time conditioning off).
+model:
+  num_classes: 30522
+  draft_correct_prob: 0.5                 # spiked kernel: P(d = x) = 0.5, rest uniform over the other V-1
+  seq_len: 128
+  pad_id: 0
+  time_conditioning: false
+  backbone:
+    hidden_size: 768
+    cond_dim: 128
+    n_blocks: 12
+    n_heads: 12
+    dropout: 0.1
+dataset: lm1b
+data_dir: data/lm1b
+select_best: false          # LM1B has no val split; report the last-step EMA weights on test
+out_dir: checkpoints/draft_lm1b_spike_half
+seed: 0
+device: auto
+amp: true
+batch_size: 512
+max_steps: 1000000
+lr: 3.0e-4
+lr_schedule: constant
+warmup_steps: 2500
+weight_decay: 0.0
+betas: [0.9, 0.999]
+grad_clip: 1.0
+ema_decay: 0.9999
+log_every: 100
+eval_every: 10000
+save_every: 2000            # refresh last.pt between evaluations
+val_blocks: 10000           # monitor curve: 10k evenly spaced TEST sentences (never selects)
+eval_batch_size: 512
+final_eval_blocks: 0        # 0 = the full test split (306,688 sentences) in report.json

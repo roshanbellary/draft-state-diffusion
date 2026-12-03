@@ -1,0 +1,14 @@
+Draft-State Diffusion (dsd)
+
+dsd/dsd/dit.py and dsd/dsd/ema.py are ported, with modifications, from
+MDLM (https://github.com/kuleshov-group/mdlm, commit c112c52,
+files models/dit.py and models/ema.py), Copyright 2024 Cornell University,
+licensed under the Apache License, Version 2.0. A copy of that license is in
+third_party/LICENSE-MDLM-Apache-2.0. The modifications are listed at the top
+of each ported file.
+
+The formulas in dsd/dsd/noise.py and dsd/dsd/mdlm.py (log-linear schedule,
+SUBS parameterization, continuous-time NELBO weight, low-discrepancy time
+sampling, ancestral update) follow MDLM's noise_schedule.py and diffusion.py
+and Sahoo et al., "Simple and Effective Masked Diffusion Language Models"
+(NeurIPS 2024); the code is rewritten.

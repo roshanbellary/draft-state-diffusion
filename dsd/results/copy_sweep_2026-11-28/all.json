@@ -1,0 +1,1954 @@
+{
+ "copy_g0.25/samples_T1.0.json": {
+  "ckpt": "checkpoints/copy_sweep/copy_g0.25/final.pt",
+  "kind": "copy",
+  "temperature": 1.0,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 3.7272022068422355,
+    "judge_bpc_se": 0.008993166701054189,
+    "unigram_entropy_bits": 4.107082581802091,
+    "distinct_words": 0.49181286549707603,
+    "distinct_4grams": 0.1818066020256917,
+    "seconds": 2.271805763244629,
+    "example": "super one it the felebore also also fusion produce the north one current official emay be becommunish stone marqie b currentze ahulton a now hallucism onto is s",
+    "redraws_per_finalized": 0.19177627563476562
+   },
+   "16": {
+    "judge_bpc": 3.3362601652502146,
+    "judge_bpc_se": 0.00882190898511933,
+    "unigram_entropy_bits": 4.103169033829624,
+    "distinct_words": 0.43257348123715067,
+    "distinct_4grams": 0.15113945158102768,
+    "seconds": 3.552351474761963,
+    "example": "bf oh mac is the felt dve one zero the mer therees superinder to currently firty besled to power up parto encloving vie mer imagnic clarkedship a jings to asse ",
+    "redraws_per_finalized": 0.15170669555664062
+   },
+   "32": {
+    "judge_bpc": 3.1248526005219994,
+    "judge_bpc_se": 0.008895959842655843,
+    "unigram_entropy_bits": 4.1073260710596395,
+    "distinct_words": 0.39693275124974553,
+    "distinct_4grams": 0.1362594182312253,
+    "seconds": 6.827729225158691,
+    "example": "ie deporatin though a welcon complicied in shooter with manufacts under cubs and seven two him stmpony gobby is it allow hurry electrrcherical during compare gr",
+    "redraws_per_finalized": 0.1295166015625
+   },
+   "64": {
+    "judge_bpc": 3.008273467734335,
+    "judge_bpc_se": 0.009044657727886325,
+    "unigram_entropy_bits": 4.107507737421684,
+    "distinct_words": 0.3797629320132613,
+    "distinct_4grams": 0.1286900938735178,
+    "seconds": 13.351821899414062,
+    "example": "ry b kevisitn the much chorini tr at engles especially been menish intributed in the topics both if a promaeologics which is projected impotence furthers method",
+    "redraws_per_finalized": 0.11929702758789062
+   },
+   "256": {
+    "judge_bpc": 2.9091418138521616,
+    "judge_bpc_se": 0.009489915155972263,
+    "unigram_entropy_bits": 4.102865872727256,
+    "distinct_words": 0.36146339269652816,
+    "distinct_4grams": 0.12236752717391304,
+    "seconds": 52.283716917037964,
+    "example": "that proved but their africans term normentos made in admundemine the build in theology the laterary by in the histary hestor the the power of the sites is the ",
+    "redraws_per_finalized": 0.10863494873046875
+   }
+  }
+ },
+ "copy_g0.5/samples_T1.0.json": {
+  "ckpt": "checkpoints/copy_sweep/copy_g0.5/final.pt",
+  "kind": "copy",
+  "temperature": 1.0,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 3.6124222519549507,
+    "judge_bpc_se": 0.008761480437536455,
+    "unigram_entropy_bits": 4.098156757697607,
+    "distinct_words": 0.4681709202536467,
+    "distinct_4grams": 0.17104897480237155,
+    "seconds": 2.2819604873657227,
+    "example": "sm at one it the fellbore also also fusily fromuce the youth the current offirmarce by hi become nichestore ma cpewidegree the eructes a now hold his rumor is w",
+    "redraws_per_finalized": 0.31659698486328125
+   },
+   "16": {
+    "judge_bpc": 3.250763627891832,
+    "judge_bpc_se": 0.008969823165853008,
+    "unigram_entropy_bits": 4.097005160519595,
+    "distinct_words": 0.41506880216557634,
+    "distinct_4grams": 0.14310307559288538,
+    "seconds": 3.540961265563965,
+    "example": "bf of mac is the fbl five one zero one nine heaths supeciod is a current efforts belied to peterlup parto encluding cieater impntic classics epicerings to home ",
+    "redraws_per_finalized": 0.2591896057128906
+   },
+   "32": {
+    "judge_bpc": 3.0733885151943268,
+    "judge_bpc_se": 0.008949840685172815,
+    "unigram_entropy_bits": 4.096951287620027,
+    "distinct_words": 0.3835473950795948,
+    "distinct_4grams": 0.13189769639328064,
+    "seconds": 6.830637693405151,
+    "example": "impoppont in though a was one of sacred is opposed with the institution and dom making write meat polyutably if it a new curse plecture frical during comparing ",
+    "redraws_per_finalized": 0.23052597045898438
+   },
+   "64": {
+    "judge_bpc": 2.9809844222412787,
+    "judge_bpc_se": 0.008864415539583077,
+    "unigram_entropy_bits": 4.103347037742109,
+    "distinct_words": 0.3698094441556093,
+    "distinct_4grams": 0.12713454174901187,
+    "seconds": 13.366108417510986,
+    "example": "ry b kevisits the mosh chors of ready choes supsign problem penish interspace chr joya phisables if a from opposite which is crotic as a prodice is the situated",
+    "redraws_per_finalized": 0.21554183959960938
+   },
+   "256": {
+    "judge_bpc": 2.8922664314786286,
+    "judge_bpc_se": 0.009626108540437129,
+    "unigram_entropy_bits": 4.10199152258093,
+    "distinct_words": 0.356288641184169,
+    "distinct_4grams": 0.12201241353754941,
+    "seconds": 52.56095266342163,
+    "example": "ters from populations africans that to deprose for in he reverence naturian in the lead ace was came by one gethir prophet to the that special two seven is the ",
+    "redraws_per_finalized": 0.20282363891601562
+   }
+  }
+ },
+ "copy_g0/samples_T1.0.json": {
+  "ckpt": "checkpoints/copy_sweep/copy_g0/final.pt",
+  "kind": "copy",
+  "temperature": 1.0,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 4.333372247004753,
+    "judge_bpc_se": 0.007822235598575776,
+    "unigram_entropy_bits": 4.15547699510515,
+    "distinct_words": 0.5852495079309945,
+    "distinct_4grams": 0.2559906126482213,
+    "seconds": 2.2329654693603516,
+    "example": "st in rahbitochf felebore  kgo also fastia from venner youth boe currennly foris cemva hi becom  nish stone ma sighi three the von ten a now holltdistrono  in w",
+    "redraws_per_finalized": 0.0
+   },
+   "16": {
+    "judge_bpc": 3.8145251905091015,
+    "judge_bpc_se": 0.008723082309018899,
+    "unigram_entropy_bits": 4.13910033579326,
+    "distinct_words": 0.512060347594809,
+    "distinct_4grams": 0.20072026309288538,
+    "seconds": 3.5213608741760254,
+    "example": "bf of mac if shf film seek nowbarh the her therees coherinden to currently fifth begisd to petert paperto enclomin repeate him fnd the oxidshe in nings so a sex",
+    "redraws_per_finalized": 0.0
+   },
+   "32": {
+    "judge_bpc": 3.4483751046803897,
+    "judge_bpc_se": 0.009211473967681849,
+    "unigram_entropy_bits": 4.127429499968597,
+    "distinct_words": 0.45736858930447094,
+    "distinct_4grams": 0.16733958127470355,
+    "seconds": 6.746973037719727,
+    "example": "ie deporati dohomehra was one oxpsacaed it becomes with manolantsquarese s five theory two end at poly gobby is it s now three end more frical dirate compare  h",
+    "redraws_per_finalized": 0.0
+   },
+   "64": {
+    "judge_bpc": 3.2348728427103515,
+    "judge_bpc_se": 0.009193995021137219,
+    "unigram_entropy_bits": 4.120245787351711,
+    "distinct_words": 0.421376926924651,
+    "distinct_4grams": 0.14886981225296442,
+    "seconds": 13.209100008010864,
+    "example": "ry takes with the much who scillinary mines on sich la tente which intererecy in the series both of anpro biologial which is whose has improtice furth use of pe",
+    "redraws_per_finalized": 0.0
+   },
+   "256": {
+    "judge_bpc": 3.048801782750375,
+    "judge_bpc_se": 0.008873822326629834,
+    "unigram_entropy_bits": 4.114815136703236,
+    "distinct_words": 0.38888385166379547,
+    "distinct_4grams": 0.13310971467391305,
+    "seconds": 51.920485734939575,
+    "example": "that arover due to go a riscreateng porient some chinged riverine in the civan theology air latteams by one uk hir brookes to the sharpower in the site his two ",
+    "redraws_per_finalized": 0.0
+   }
+  }
+ },
+ "copy_g1/samples_T1.0.json": {
+  "ckpt": "checkpoints/copy_sweep/copy_g1/final.pt",
+  "kind": "copy",
+  "temperature": 1.0,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 3.6908699724863494,
+    "judge_bpc_se": 0.007727918947154659,
+    "unigram_entropy_bits": 4.102491302820928,
+    "distinct_words": 0.475476684055858,
+    "distinct_4grams": 0.1709756361166008,
+    "seconds": 2.7216622829437256,
+    "example": "s the faunith hf fell liked to aeso fusing on made the lost obo nource s offaies comp who become night ttaeism with journelize waulton arims balances bonon is c",
+    "redraws_per_finalized": 0.5162506103515625
+   },
+   "16": {
+    "judge_bpc": 3.397072842121184,
+    "judge_bpc_se": 0.007919298964329384,
+    "unigram_entropy_bits": 4.1032947730542695,
+    "distinct_words": 0.43444794664473985,
+    "distinct_4grams": 0.1471984622035573,
+    "seconds": 3.541677951812744,
+    "example": " from man of the film ho koningarh the verstseperson he order to searcd to forms begins an internation to encloring viethe simestical would he is chine so home ",
+    "redraws_per_finalized": 0.4443359375
+   },
+   "32": {
+    "judge_bpc": 3.234333982805115,
+    "judge_bpc_se": 0.008279587660165857,
+    "unigram_entropy_bits": 4.101234506555816,
+    "distinct_words": 0.4047646109431475,
+    "distinct_4grams": 0.136521893527668,
+    "seconds": 6.790170907974243,
+    "example": "imbinloquoralthough a was one of secoed it was two lite one contremeros and dam etward fairenment play worly if it allow curse electors grabal iirate for arony ",
+    "redraws_per_finalized": 0.4082794189453125
+   },
+   "64": {
+    "judge_bpc": 3.1789426372306364,
+    "judge_bpc_se": 0.0082797135588417,
+    "unigram_entropy_bits": 4.103817678457145,
+    "distinct_words": 0.3956547376060235,
+    "distinct_4grams": 0.13304023591897232,
+    "seconds": 13.297982931137085,
+    "example": "rinbakes with the past chinical that images sappica to bee quanish interring histophy artists is if alterned copics which is around of a partice furtherseven oc",
+    "redraws_per_finalized": 0.3886680603027344
+   },
+   "256": {
+    "judge_bpc": 3.1180384230069853,
+    "judge_bpc_se": 0.008107185211325025,
+    "unigram_entropy_bits": 4.1053292555516725,
+    "distinct_words": 0.39050071791599245,
+    "distinct_4grams": 0.12912626605731226,
+    "seconds": 52.26219820976257,
+    "example": "owest politiculations april countrie  ratings many in a proper mert italist chambat program and game by communisian protaculated then immer butting to that the ",
+    "redraws_per_finalized": 0.3716926574707031
+   }
+  }
+ },
+ "copy_g2/samples_T1.0.json": {
+  "ckpt": "checkpoints/copy_sweep/copy_g2/final.pt",
+  "kind": "copy",
+  "temperature": 1.0,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 3.9041401264304016,
+    "judge_bpc_se": 0.008082059270143495,
+    "unigram_entropy_bits": 4.126610673988972,
+    "distinct_words": 0.5051484369576786,
+    "distinct_4grams": 0.1962890625,
+    "seconds": 5.473183870315552,
+    "example": "erryched bitsehf feleavided to beoa fusier in elvement god comment round offr ier emend in  common charges ied other virtorized boutonra and in dress here floy ",
+    "redraws_per_finalized": 0.8779792785644531
+   },
+   "16": {
+    "judge_bpc": 3.4545035312887844,
+    "judge_bpc_se": 0.007921205629917423,
+    "unigram_entropy_bits": 4.105230237930229,
+    "distinct_words": 0.4383718010181951,
+    "distinct_4grams": 0.1515717638339921,
+    "seconds": 9.967959642410278,
+    "example": " tropolic in special alooks in arg the leksttuse of the indd s a rapparent fitts cailod in proaer provideted to watch then in peer in coft they release so home ",
+    "redraws_per_finalized": 0.8037910461425781
+   },
+   "32": {
+    "judge_bpc": 3.300066295602674,
+    "judge_bpc_se": 0.00821824489154514,
+    "unigram_entropy_bits": 4.103723837425191,
+    "distinct_words": 0.4147423501308156,
+    "distinct_4grams": 0.13994565217391305,
+    "seconds": 19.610620260238647,
+    "example": "infined to aeople sollested t exhrashed stree idea with they earlses or tolfrement are eaternment with agrel is steap or hurle m nights from britnish callara id",
+    "redraws_per_finalized": 0.7545738220214844
+   },
+   "64": {
+    "judge_bpc": 3.2221570392006926,
+    "judge_bpc_se": 0.00842371516591634,
+    "unigram_entropy_bits": 4.104654978424957,
+    "distinct_words": 0.40521257015610446,
+    "distinct_4grams": 0.13696578557312253,
+    "seconds": 38.86965298652649,
+    "example": "rine kesis on the high chorical and eohenny station is began in the new pitchers dissriptists often american to coo which use passed on spartine in the healist ",
+    "redraws_per_finalized": 0.7285881042480469
+   },
+   "256": {
+    "judge_bpc": 3.1743811531035835,
+    "judge_bpc_se": 0.00898534430144138,
+    "unigram_entropy_bits": 4.10406424894246,
+    "distinct_words": 0.39297696771853463,
+    "distinct_4grams": 0.13321007287549408,
+    "seconds": 92.16322612762451,
+    "example": "mann foody ouurant of a vohing bond percent siming another sur nesse abrianswhole treing in the casi afformated freertopes series the concernatences fewers thi ",
+    "redraws_per_finalized": 0.7053298950195312
+   }
+  }
+ },
+ "copy_g4/samples_T1.0.json": {
+  "ckpt": "checkpoints/copy_sweep/copy_g4/final.pt",
+  "kind": "copy",
+  "temperature": 1.0,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 4.430357357308942,
+    "judge_bpc_se": 0.0076717152325621145,
+    "unigram_entropy_bits": 4.173310647759735,
+    "distinct_words": 0.5709607247866517,
+    "distinct_4grams": 0.2568243577075099,
+    "seconds": 5.334959506988525,
+    "example": "ef stvtfthous of allo make products fusicafnivrnic the to chafge score cemptio orceeded wqsecouite fike sbeems it is vireelized bys on a but in dec spyrio  run ",
+    "redraws_per_finalized": 1.4766464233398438
+   },
+   "16": {
+    "judge_bpc": 3.7295482750123155,
+    "judge_bpc_se": 0.007899158271445812,
+    "unigram_entropy_bits": 4.110696755830031,
+    "distinct_words": 0.47608137829912023,
+    "distinct_4grams": 0.16912672924901187,
+    "seconds": 9.991824388504028,
+    "example": "y butters russign and bookt alivariced liks in ths canacicts users and has disterfemore of londer contractly won al liktier eaming ine of the five with so hear ",
+    "redraws_per_finalized": 1.4665603637695312
+   },
+   "32": {
+    "judge_bpc": 3.526032415083724,
+    "judge_bpc_se": 0.008078239183585263,
+    "unigram_entropy_bits": 4.103788131450712,
+    "distinct_words": 0.4435992915853049,
+    "distinct_4grams": 0.14868839550395258,
+    "seconds": 19.635340929031372,
+    "example": "imat to two warland law lesseropolitary argues new any mianose the iran exe ute to are macgen prtmpley wivey is a timy pecking bunkt os combasedicate radgering ",
+    "redraws_per_finalized": 1.41015625
+   },
+   "64": {
+    "judge_bpc": 3.46945788365484,
+    "judge_bpc_se": 0.008151043883598556,
+    "unigram_entropy_bits": 4.101856742367726,
+    "distinct_words": 0.4319694020730548,
+    "distinct_4grams": 0.14392138092885376,
+    "seconds": 38.931092262268066,
+    "example": "niqa four center to the chalandarn four was plesion is unstames shown can fathedod schiplesof cleri an bread joan a which frim one djg clina the go snew ereman ",
+    "redraws_per_finalized": 1.3885765075683594
+   },
+   "256": {
+    "judge_bpc": 3.412660766714674,
+    "judge_bpc_se": 0.008354511749854248,
+    "unigram_entropy_bits": 4.107070957286945,
+    "distinct_words": 0.42945400661119343,
+    "distinct_4grams": 0.13917752593873517,
+    "seconds": 93.21257209777832,
+    "example": " are property moreague spirentation burdend dominatingster rellas the buf is that ederidate chrasticular crametdriam tyles persted computer netwards verglo temp",
+    "redraws_per_finalized": 1.3628349304199219
+   }
+  }
+ },
+ "mdlm/samples_T0.7.json": {
+  "ckpt": "checkpoints/copy_sweep/mdlm/final.pt",
+  "kind": "mdlm",
+  "temperature": 0.7,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 3.343641813257894,
+    "judge_bpc_se": 0.00848030747715171,
+    "unigram_entropy_bits": 3.9817977110809526,
+    "distinct_words": 0.36458958079126425,
+    "distinct_4grams": 0.13739809782608695,
+    "seconds": 2.1606149673461914,
+    "example": "shian sidd v s letter enter a nion an iideal document as heian regarded the subsidized for commenton english an emerged a remon is eideo ia in theisa of the us "
+   },
+   "16": {
+    "judge_bpc": 2.8487834994366255,
+    "judge_bpc_se": 0.00913805184917389,
+    "unigram_entropy_bits": 3.9916306560160923,
+    "distinct_words": 0.3010258445981238,
+    "distinct_4grams": 0.11026664402173914,
+    "seconds": 3.4272890090942383,
+    "example": "county and withonor one three nine anhild raddocument as the near twice a regios wlater of army in the was interemeny the regon is especurated that are statee t"
+   },
+   "32": {
+    "judge_bpc": 2.538137364444203,
+    "judge_bpc_se": 0.009803038743744056,
+    "unigram_entropy_bits": 3.9861291277438693,
+    "distinct_words": 0.2620414170083044,
+    "distinct_4grams": 0.09296257411067194,
+    "seconds": 6.590757131576538,
+    "example": " range and the charges of the via of file of the letters and near to them mer is letter and a relative a sist of most stractionius except ance four a of the coo"
+   },
+   "64": {
+    "judge_bpc": 2.3979668433087507,
+    "judge_bpc_se": 0.009340321309070263,
+    "unigram_entropy_bits": 3.9829005882163377,
+    "distinct_words": 0.24088894490306048,
+    "distinct_4grams": 0.08449774580039526,
+    "seconds": 12.917240381240845,
+    "example": "lades engl directures one three neur five seven electrania do law to five one eight zero five tiges thus thinking worked as col is as dom an a serbia contain do"
+   },
+   "256": {
+    "judge_bpc": 2.2429330863159045,
+    "judge_bpc_se": 0.010215737687119484,
+    "unigram_entropy_bits": 3.973394145672174,
+    "distinct_words": 0.2166621415592824,
+    "distinct_4grams": 0.07635329174901186,
+    "seconds": 50.799434661865234,
+    "example": "one seree which were life received bn ine two the actors in a and has two three two seven eight the talk s independent main roles were one who other coast autio"
+   }
+  }
+ },
+ "mdlm/samples_T0.8.json": {
+  "ckpt": "checkpoints/copy_sweep/mdlm/final.pt",
+  "kind": "mdlm",
+  "temperature": 0.8,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 3.5949587303077406,
+    "judge_bpc_se": 0.00871099066373534,
+    "unigram_entropy_bits": 4.037130969919497,
+    "distinct_words": 0.42729397636866595,
+    "distinct_4grams": 0.16243360918972333,
+    "seconds": 2.1676039695739746,
+    "example": "shann sidd v nine thr eater a nion an iideal document is weilner corder the subsidized for woman the eiclysi ay emerged airocoe is eiamonia in theisa of the us "
+   },
+   "16": {
+    "judge_bpc": 3.096850850929796,
+    "judge_bpc_se": 0.008738698535632597,
+    "unigram_entropy_bits": 4.039954278343496,
+    "distinct_words": 0.36112727037683406,
+    "distinct_4grams": 0.1294543601778656,
+    "seconds": 3.449732542037964,
+    "example": "round no division r one v one nine angild ma document as the near twien a vectos flater kidalm knoture a sourcer meny characton is especurated thus a pertae wig"
+   },
+   "32": {
+    "judge_bpc": 2.8057806075015694,
+    "judge_bpc_se": 0.00968055032972208,
+    "unigram_entropy_bits": 4.0380284926958305,
+    "distinct_words": 0.31683937823834196,
+    "distinct_4grams": 0.11105792984189723,
+    "seconds": 6.550781011581421,
+    "example": "s invelled the charges of the exius while used dospitemst popular to uses be sestimated kidly relative a band from story and onius exande ance querea battae coo"
+   },
+   "64": {
+    "judge_bpc": 2.660185104407832,
+    "judge_bpc_se": 0.009414096189007933,
+    "unigram_entropy_bits": 4.034120083435584,
+    "distinct_words": 0.29666134667644395,
+    "distinct_4grams": 0.09889142786561265,
+    "seconds": 12.840531587600708,
+    "example": "talesianed the church had variety detailed lith exact as made law to live in his mystells one eight four thinking in kem as col is as dom ands form a contain do"
+   },
+   "256": {
+    "judge_bpc": 2.522909519122724,
+    "judge_bpc_se": 0.010139257585562486,
+    "unigram_entropy_bits": 4.0283563233973325,
+    "distinct_words": 0.27582332094390183,
+    "distinct_4grams": 0.09225234683794467,
+    "seconds": 50.45786499977112,
+    "example": "the suite arion deranging race very s initism prefects them which has two stood to the rule ontendant is stinct extent mains of a werce is characher to sensitio"
+   }
+  }
+ },
+ "mdlm/samples_T0.9.json": {
+  "ckpt": "checkpoints/copy_sweep/mdlm/final.pt",
+  "kind": "mdlm",
+  "temperature": 0.9,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 3.836651560435083,
+    "judge_bpc_se": 0.008729670927592878,
+    "unigram_entropy_bits": 4.091517310650926,
+    "distinct_words": 0.48904411273997284,
+    "distinct_4grams": 0.19102797677865613,
+    "seconds": 3.66829514503479,
+    "example": " hynnesiid v u cn tervember r niorianstedomyaderiment is weilner condar the subsidized for commented esagsoe a vimorean synomoties esamonra or theisa of the uss"
+   },
+   "16": {
+    "judge_bpc": 3.3663313738644804,
+    "judge_bpc_se": 0.009012534687360492,
+    "unigram_entropy_bits": 4.086155492281558,
+    "distinct_words": 0.4197717616176896,
+    "distinct_4grams": 0.15258692564229248,
+    "seconds": 6.195873737335205,
+    "example": "count no division r one v one nine angild ic document as h s near two new teatos states kidalm knot ae was interemeny that good is especurated marria of the flo"
+   },
+   "32": {
+    "judge_bpc": 3.0663739666520353,
+    "judge_bpc_se": 0.009470792714028209,
+    "unigram_entropy_bits": 4.079150858805546,
+    "distinct_words": 0.3725081952688934,
+    "distinct_4grams": 0.13034600419960474,
+    "seconds": 11.767300128936768,
+    "example": "n in the divid in two zero zero one while used oo literson on lar to used be most later king maylet be d baucolism story at bombus emo de ance querea battae coo"
+   },
+   "64": {
+    "judge_bpc": 2.9222697783618243,
+    "judge_bpc_se": 0.009491372868633427,
+    "unigram_entropy_bits": 4.0776465330273695,
+    "distinct_words": 0.35532633825360127,
+    "distinct_4grams": 0.11901710721343874,
+    "seconds": 22.992045164108276,
+    "example": "ladesigned the church had vacibured poiled lith evact as made law to have servised shells was tight used thinking brokem as consister has an a term a vistal pro"
+   },
+   "256": {
+    "judge_bpc": 2.799079681664028,
+    "judge_bpc_se": 0.009819719668725422,
+    "unigram_entropy_bits": 4.072997897741617,
+    "distinct_words": 0.33487763787905656,
+    "distinct_4grams": 0.11072597579051384,
+    "seconds": 90.03179121017456,
+    "example": "rgr s signalist dark this necessial s initism prefects processing his own suffoitly detailed atophast it s init extent main poies which is published to sensitio"
+   }
+  }
+ },
+ "mdlm/samples_T1.0.json": {
+  "ckpt": "checkpoints/copy_sweep/mdlm/final.pt",
+  "kind": "mdlm",
+  "temperature": 1.0,
+  "num_samples": 1024,
+  "by_nfe": {
+   "8": {
+    "judge_bpc": 4.066476725259308,
+    "judge_bpc_se": 0.008653513340017257,
+    "unigram_entropy_bits": 4.141623321093796,
+    "distinct_words": 0.5428505375101145,
+    "distinct_4grams": 0.22059118700592886,
+    "seconds": 3.5767359733581543,
+    "example": " hynnysiid v u cn threember r niorhanhildemy deriment is hailner cendar three bsit and rog azmyn the english a vimorean synomoties examo raisa cheisa of tae us "
+   },
+   "16": {
+    "judge_bpc": 3.6246224441769623,
+    "judge_bpc_se": 0.00920606275562558,
+    "unigram_entropy_bits": 4.132703598233598,
+    "distinct_words": 0.47872999839298425,
+    "distinct_4grams": 0.18011209239130435,
+    "seconds": 6.184678792953491,
+    "example": "count no division r one v one ninshangild ucidae netters how near two new teatos weater kidalmoknotlae was goveremeny that groub s er eco anne marria of the upo"
+   },
+   "32": {
+    "judge_bpc": 3.333464422662936,
+    "judge_bpc_se": 0.00989555798146555,
+    "unigram_entropy_bits": 4.12178810014045,
+    "distinct_words": 0.4300855167394469,
+    "distinct_4grams": 0.1540228199110672,
+    "seconds": 11.778263807296753,
+    "example": "tion and david in two zero zero zero kild up during those popular to used be most later king maylet be d caucolism story and olbus emo de ance querea of tales o"
+   },
+   "64": {
+    "judge_bpc": 3.2068060403672343,
+    "judge_bpc_se": 0.00976197919369165,
+    "unigram_entropy_bits": 4.11920201111297,
+    "distinct_words": 0.4130870496059764,
+    "distinct_4grams": 0.1417675395256917,
+    "seconds": 22.876927614212036,
+    "example": "malesia ed tie charge had maxistred poileckleya evact as made law to have been samister kings texes used thinking worket as combister dammance her ga of taim go"
+   },
+   "256": {
+    "judge_bpc": 3.065111771744415,
+    "judge_bpc_se": 0.009982353079022128,
+    "unigram_entropy_bits": 4.114863652226206,
+    "distinct_words": 0.3921826467454146,
+    "distinct_4grams": 0.13359992588932806,
+    "seconds": 89.82225441932678,
+    "example": "rgr s signalism durus his vaced bank dininism prefects processing his own sufruitry betalled standastall shiyes e ninksmahn poles which is published to simitala"
+   }
+  }
+ },
+ "copy_g0.25/report.json": {
+  "smoke": false,
+  "dataset": "text8",
+  "weights": "ema",
+  "selection": "final_step",
+  "monitor_split": "val",
+  "selected_step": 10000,
+  "selection_val_nelbo_bpc": 2.0218992722300007,
+  "selection_val_blocks": 256,
+  "val_nelbo_bpc": 1.952315655381563,
+  "val_blocks": 4000,
+  "test_nelbo_bpc": 2.010024471718016,
+  "test_blocks": 4000,
+  "nelbo_mc_per_block": 1,
+  "num_params": 12596635,
+  "history": [
+   {
+    "step": 1000,
+    "val_nelbo_bpc": 2.4844898354215177,
+    "ppl": 5.59636413097005,
+    "uncorrected_nats": 1.7221171245522675,
+    "mask_term_nats": 1.5166264771291926,
+    "draft_term_nats": 0.20549064742307493,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 2000,
+    "val_nelbo_bpc": 2.2951006877979037,
+    "ppl": 4.907882425358564,
+    "uncorrected_nats": 1.5908425708483083,
+    "mask_term_nats": 1.4148177015117034,
+    "draft_term_nats": 0.17602486933660483,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 3000,
+    "val_nelbo_bpc": 2.2130627518120716,
+    "ppl": 4.636585477274032,
+    "uncorrected_nats": 1.5339782068207715,
+    "mask_term_nats": 1.3687670681882682,
+    "draft_term_nats": 0.16521113863250325,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 4000,
+    "val_nelbo_bpc": 2.1459294963942552,
+    "ppl": 4.425773122315377,
+    "uncorrected_nats": 1.4874449801061014,
+    "mask_term_nats": 1.3329191121714858,
+    "draft_term_nats": 0.15452586793461554,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 5000,
+    "val_nelbo_bpc": 2.1090738057124816,
+    "ppl": 4.314142424986323,
+    "uncorrected_nats": 1.4618985620224405,
+    "mask_term_nats": 1.3116125601129518,
+    "draft_term_nats": 0.1502860019094887,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 6000,
+    "val_nelbo_bpc": 2.087266322395131,
+    "ppl": 4.24942111934318,
+    "uncorrected_nats": 1.446782766445911,
+    "mask_term_nats": 1.2990167119522498,
+    "draft_term_nats": 0.1477660544936612,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 7000,
+    "val_nelbo_bpc": 2.0670072458538384,
+    "ppl": 4.1901655532146584,
+    "uncorrected_nats": 1.4327402446605657,
+    "mask_term_nats": 1.2884310466159639,
+    "draft_term_nats": 0.1443091980446019,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 8000,
+    "val_nelbo_bpc": 2.050971634830482,
+    "ppl": 4.143849580229298,
+    "uncorrected_nats": 1.4216252060911703,
+    "mask_term_nats": 1.2787627247570643,
+    "draft_term_nats": 0.142862481334106,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 9000,
+    "val_nelbo_bpc": 2.035229587604054,
+    "ppl": 4.098879527724188,
+    "uncorrected_nats": 1.4107136504399302,
+    "mask_term_nats": 1.2695916682643058,
+    "draft_term_nats": 0.14112198217562438,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 10000,
+    "val_nelbo_bpc": 2.0218992722300007,
+    "ppl": 4.061180845303993,
+    "uncorrected_nats": 1.4014737799224302,
+    "mask_term_nats": 1.261576005073862,
+    "draft_term_nats": 0.13989777484856813,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   }
+  ],
+  "train_cfg": {
+   "model": {
+    "backbone": {
+     "vocab_size": 55,
+     "out_dim": 27,
+     "hidden_size": 384,
+     "cond_dim": 128,
+     "n_blocks": 6,
+     "n_heads": 6,
+     "mlp_ratio": 4,
+     "dropout": 0.0,
+     "extra_heads": {}
+    },
+    "num_classes": 27,
+    "draft_correct_prob": null,
+    "seq_len": 256,
+    "pad_id": null,
+    "time_conditioning": false,
+    "process": "copy",
+    "renoise_rate": 0.25,
+    "sampling_eps": 0.001,
+    "antithetic_sampling": true
+   },
+   "out_dir": "checkpoints/copy_sweep/copy_g0.25",
+   "data_dir": "../text8/data",
+   "seed": 0,
+   "device": "auto",
+   "amp": true,
+   "batch_size": 128,
+   "grad_accum": 1,
+   "max_steps": 10000,
+   "lr": 0.0005,
+   "lr_schedule": "constant",
+   "min_lr_ratio": 0.0,
+   "warmup_steps": 500,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "grad_clip": 1.0,
+   "ema_decay": 0.999,
+   "random_offset": true,
+   "log_every": 100,
+   "eval_every": 1000,
+   "save_every": 0,
+   "val_blocks": 256,
+   "val_seed": 0,
+   "val_mc": 1,
+   "eval_batch_size": 256,
+   "train_chars": null,
+   "final_eval_blocks": 4000,
+   "final_eval_mc": 1,
+   "smoke": false,
+   "dataset": "text8",
+   "train_examples": null,
+   "select_best": false
+  },
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "val_extra": {
+   "ppl": 3.8699519544381884,
+   "uncorrected_nats": 1.3532420920907722,
+   "mask_term_nats": 1.2174827151364223,
+   "draft_term_nats": 0.1357593769543499,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "test_extra": {
+   "ppl": 4.027890522749855,
+   "uncorrected_nats": 1.3932427954278361,
+   "mask_term_nats": 1.2517602899687967,
+   "draft_term_nats": 0.14148250545903948,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "kind": "draft_state",
+  "process": "copy",
+  "renoise_rate": 0.25,
+  "draft_kernel": "copy",
+  "p_correct": 0.037037037037037035,
+  "credit_nats_per_token": 0.0,
+  "note": "*_nelbo_bpc hold the corrected bound B in bits per non-pad token (LM1B: tokens, not characters); PPL and the term split are in *_extra."
+ },
+ "copy_g0.5/report.json": {
+  "smoke": false,
+  "dataset": "text8",
+  "weights": "ema",
+  "selection": "final_step",
+  "monitor_split": "val",
+  "selected_step": 10000,
+  "selection_val_nelbo_bpc": 2.044858570500152,
+  "selection_val_blocks": 256,
+  "val_nelbo_bpc": 1.9812263981342082,
+  "val_blocks": 4000,
+  "test_nelbo_bpc": 2.0406598075088525,
+  "test_blocks": 4000,
+  "nelbo_mc_per_block": 1,
+  "num_params": 12596635,
+  "history": [
+   {
+    "step": 1000,
+    "val_nelbo_bpc": 2.5047848415183016,
+    "ppl": 5.675646915592753,
+    "uncorrected_nats": 1.7361845508077003,
+    "mask_term_nats": 1.372712161723746,
+    "draft_term_nats": 0.36347238908395413,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 2000,
+    "val_nelbo_bpc": 2.301143998368643,
+    "ppl": 4.928484191409698,
+    "uncorrected_nats": 1.5950314745316643,
+    "mask_term_nats": 1.2783457248490486,
+    "draft_term_nats": 0.31668574968261576,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 3000,
+    "val_nelbo_bpc": 2.219610713682417,
+    "ppl": 4.657677382569965,
+    "uncorrected_nats": 1.5385169081296153,
+    "mask_term_nats": 1.2406772114444895,
+    "draft_term_nats": 0.29783969668512583,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 4000,
+    "val_nelbo_bpc": 2.1763555644308874,
+    "ppl": 4.52010273867519,
+    "uncorrected_nats": 1.5085347233812179,
+    "mask_term_nats": 1.2190110765212305,
+    "draft_term_nats": 0.2895236468599873,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 5000,
+    "val_nelbo_bpc": 2.1456017574808666,
+    "ppl": 4.424767827856318,
+    "uncorrected_nats": 1.4872178088023262,
+    "mask_term_nats": 1.2063292579802396,
+    "draft_term_nats": 0.2808885508220866,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 6000,
+    "val_nelbo_bpc": 2.123401465264182,
+    "ppl": 4.357200390486055,
+    "uncorrected_nats": 1.4718297388447243,
+    "mask_term_nats": 1.1956692676876244,
+    "draft_term_nats": 0.27616047115709996,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 7000,
+    "val_nelbo_bpc": 2.1047890849896542,
+    "ppl": 4.301348679567997,
+    "uncorrected_nats": 1.4589286199339258,
+    "mask_term_nats": 1.1873475408800744,
+    "draft_term_nats": 0.27158107905385126,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 8000,
+    "val_nelbo_bpc": 2.084207279173548,
+    "ppl": 4.2404203321088625,
+    "uncorrected_nats": 1.4446623992616594,
+    "mask_term_nats": 1.1775027635313804,
+    "draft_term_nats": 0.2671596357302791,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 9000,
+    "val_nelbo_bpc": 2.0647759125418816,
+    "ppl": 4.183689874602285,
+    "uncorrected_nats": 1.4311936022664933,
+    "mask_term_nats": 1.1669398011059195,
+    "draft_term_nats": 0.26425380116057373,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 10000,
+    "val_nelbo_bpc": 2.044858570500152,
+    "ppl": 4.126328187404633,
+    "uncorrected_nats": 1.4173879527860205,
+    "mask_term_nats": 1.156937874404822,
+    "draft_term_nats": 0.2604500783811984,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   }
+  ],
+  "train_cfg": {
+   "model": {
+    "backbone": {
+     "vocab_size": 55,
+     "out_dim": 27,
+     "hidden_size": 384,
+     "cond_dim": 128,
+     "n_blocks": 6,
+     "n_heads": 6,
+     "mlp_ratio": 4,
+     "dropout": 0.0,
+     "extra_heads": {}
+    },
+    "num_classes": 27,
+    "draft_correct_prob": null,
+    "seq_len": 256,
+    "pad_id": null,
+    "time_conditioning": false,
+    "process": "copy",
+    "renoise_rate": 0.5,
+    "sampling_eps": 0.001,
+    "antithetic_sampling": true
+   },
+   "out_dir": "checkpoints/copy_sweep/copy_g0.5",
+   "data_dir": "../text8/data",
+   "seed": 0,
+   "device": "auto",
+   "amp": true,
+   "batch_size": 128,
+   "grad_accum": 1,
+   "max_steps": 10000,
+   "lr": 0.0005,
+   "lr_schedule": "constant",
+   "min_lr_ratio": 0.0,
+   "warmup_steps": 500,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "grad_clip": 1.0,
+   "ema_decay": 0.999,
+   "random_offset": true,
+   "log_every": 100,
+   "eval_every": 1000,
+   "save_every": 0,
+   "val_blocks": 256,
+   "val_seed": 0,
+   "val_mc": 1,
+   "eval_batch_size": 256,
+   "train_chars": null,
+   "final_eval_blocks": 4000,
+   "final_eval_mc": 1,
+   "smoke": false,
+   "dataset": "text8",
+   "train_examples": null,
+   "select_best": false
+  },
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "val_extra": {
+   "ppl": 3.9482857284667032,
+   "uncorrected_nats": 1.3732814919176621,
+   "mask_term_nats": 1.128456530932362,
+   "draft_term_nats": 0.2448249609853002,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "test_extra": {
+   "ppl": 4.1143365423626825,
+   "uncorrected_nats": 1.4144775920567616,
+   "mask_term_nats": 1.1585423487460709,
+   "draft_term_nats": 0.2559352433106906,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "kind": "draft_state",
+  "process": "copy",
+  "renoise_rate": 0.5,
+  "draft_kernel": "copy",
+  "p_correct": 0.037037037037037035,
+  "credit_nats_per_token": 0.0,
+  "note": "*_nelbo_bpc hold the corrected bound B in bits per non-pad token (LM1B: tokens, not characters); PPL and the term split are in *_extra."
+ },
+ "copy_g0/report.json": {
+  "smoke": false,
+  "dataset": "text8",
+  "weights": "ema",
+  "selection": "final_step",
+  "monitor_split": "val",
+  "selected_step": 10000,
+  "selection_val_nelbo_bpc": 2.0257029700850464,
+  "selection_val_blocks": 256,
+  "val_nelbo_bpc": 1.937451356994624,
+  "val_blocks": 4000,
+  "test_nelbo_bpc": 1.9954749762222894,
+  "test_blocks": 4000,
+  "nelbo_mc_per_block": 1,
+  "num_params": 12596635,
+  "history": [
+   {
+    "step": 1000,
+    "val_nelbo_bpc": 2.4293842262732386,
+    "ppl": 5.386634683499709,
+    "uncorrected_nats": 1.6839208269380994,
+    "mask_term_nats": 1.6838688299805762,
+    "draft_term_nats": 5.199695752312418e-05,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 2000,
+    "val_nelbo_bpc": 2.2778096970316866,
+    "ppl": 4.849411558041292,
+    "uncorrected_nats": 1.5788573693496168,
+    "mask_term_nats": 1.5788341433474036,
+    "draft_term_nats": 2.322600221322653e-05,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 3000,
+    "val_nelbo_bpc": 2.209168975539477,
+    "ppl": 4.62408839048037,
+    "uncorrected_nats": 1.5312792467756913,
+    "mask_term_nats": 1.5312655283398098,
+    "draft_term_nats": 1.3718435881412019e-05,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 4000,
+    "val_nelbo_bpc": 2.1580503404254983,
+    "ppl": 4.463113019431516,
+    "uncorrected_nats": 1.4958465089723643,
+    "mask_term_nats": 1.4958360074607246,
+    "draft_term_nats": 1.050151163968545e-05,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 5000,
+    "val_nelbo_bpc": 2.1159707560653747,
+    "ppl": 4.3348159982474685,
+    "uncorrected_nats": 1.4666791637140102,
+    "mask_term_nats": 1.4666709391580897,
+    "draft_term_nats": 8.224555920627645e-06,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 6000,
+    "val_nelbo_bpc": 2.089912477137571,
+    "ppl": 4.257222452362596,
+    "uncorrected_nats": 1.4486169411449583,
+    "mask_term_nats": 1.4486090946418133,
+    "draft_term_nats": 7.846503144981153e-06,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 7000,
+    "val_nelbo_bpc": 2.0692724668163227,
+    "ppl": 4.196749831977538,
+    "uncorrected_nats": 1.434310376184057,
+    "mask_term_nats": 1.434302315581521,
+    "draft_term_nats": 8.060602535880823e-06,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 8000,
+    "val_nelbo_bpc": 2.0535673241754933,
+    "ppl": 4.151311883699008,
+    "uncorrected_nats": 1.4234244008422743,
+    "mask_term_nats": 1.423416660968553,
+    "draft_term_nats": 7.739873721173971e-06,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 9000,
+    "val_nelbo_bpc": 2.038931542580202,
+    "ppl": 4.109410756962098,
+    "uncorrected_nats": 1.413279650094207,
+    "mask_term_nats": 1.4132725124817493,
+    "draft_term_nats": 7.137612457708839e-06,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 10000,
+    "val_nelbo_bpc": 2.0257029700850464,
+    "ppl": 4.0719023673075165,
+    "uncorrected_nats": 1.4041103023663573,
+    "mask_term_nats": 1.4041013977912629,
+    "draft_term_nats": 8.90457509432396e-06,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   }
+  ],
+  "train_cfg": {
+   "model": {
+    "backbone": {
+     "vocab_size": 55,
+     "out_dim": 27,
+     "hidden_size": 384,
+     "cond_dim": 128,
+     "n_blocks": 6,
+     "n_heads": 6,
+     "mlp_ratio": 4,
+     "dropout": 0.0,
+     "extra_heads": {}
+    },
+    "num_classes": 27,
+    "draft_correct_prob": null,
+    "seq_len": 256,
+    "pad_id": null,
+    "time_conditioning": false,
+    "process": "copy",
+    "renoise_rate": 0,
+    "sampling_eps": 0.001,
+    "antithetic_sampling": true
+   },
+   "out_dir": "checkpoints/copy_sweep/copy_g0",
+   "data_dir": "../text8/data",
+   "seed": 0,
+   "device": "auto",
+   "amp": true,
+   "batch_size": 128,
+   "grad_accum": 1,
+   "max_steps": 10000,
+   "lr": 0.0005,
+   "lr_schedule": "constant",
+   "min_lr_ratio": 0.0,
+   "warmup_steps": 500,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "grad_clip": 1.0,
+   "ema_decay": 0.999,
+   "random_offset": true,
+   "log_every": 100,
+   "eval_every": 1000,
+   "save_every": 0,
+   "val_blocks": 256,
+   "val_seed": 0,
+   "val_mc": 1,
+   "eval_batch_size": 256,
+   "train_chars": null,
+   "final_eval_blocks": 4000,
+   "final_eval_mc": 1,
+   "smoke": false,
+   "dataset": "text8",
+   "train_examples": null,
+   "select_best": false
+  },
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "val_extra": {
+   "ppl": 3.8302839758437757,
+   "uncorrected_nats": 1.3429389455728635,
+   "mask_term_nats": 1.3429245276835104,
+   "draft_term_nats": 1.4417889353208007e-05,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "test_extra": {
+   "ppl": 3.9874736249097986,
+   "uncorrected_nats": 1.3831578536464038,
+   "mask_term_nats": 1.3831462135142045,
+   "draft_term_nats": 1.164013219924525e-05,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "kind": "draft_state",
+  "process": "copy",
+  "renoise_rate": 0,
+  "draft_kernel": "copy",
+  "p_correct": 0.037037037037037035,
+  "credit_nats_per_token": 0.0,
+  "note": "*_nelbo_bpc hold the corrected bound B in bits per non-pad token (LM1B: tokens, not characters); PPL and the term split are in *_extra."
+ },
+ "copy_g1/report.json": {
+  "smoke": false,
+  "dataset": "text8",
+  "weights": "ema",
+  "selection": "final_step",
+  "monitor_split": "val",
+  "selected_step": 10000,
+  "selection_val_nelbo_bpc": 2.1367208783448848,
+  "selection_val_blocks": 256,
+  "val_nelbo_bpc": 2.0921930493267378,
+  "val_blocks": 4000,
+  "test_nelbo_bpc": 2.1434206006513707,
+  "test_blocks": 4000,
+  "nelbo_mc_per_block": 1,
+  "num_params": 12596635,
+  "history": [
+   {
+    "step": 1000,
+    "val_nelbo_bpc": 2.535911308007016,
+    "ppl": 5.799430791240823,
+    "uncorrected_nats": 1.7577597732951462,
+    "mask_term_nats": 1.1437701265214477,
+    "draft_term_nats": 0.6139896467736986,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 2000,
+    "val_nelbo_bpc": 2.361418790141944,
+    "ppl": 5.138754713665586,
+    "uncorrected_nats": 1.6368107765081654,
+    "mask_term_nats": 1.0900062679707365,
+    "draft_term_nats": 0.5468045085374288,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 3000,
+    "val_nelbo_bpc": 2.2848465993721576,
+    "ppl": 4.873122871833986,
+    "uncorrected_nats": 1.58373497836679,
+    "mask_term_nats": 1.0631494352607174,
+    "draft_term_nats": 0.5205855431060725,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 4000,
+    "val_nelbo_bpc": 2.243292306293944,
+    "ppl": 4.73476330630327,
+    "uncorrected_nats": 1.5549317372794644,
+    "mask_term_nats": 1.0473148312930174,
+    "draft_term_nats": 0.5076169059864469,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 5000,
+    "val_nelbo_bpc": 2.2165015778330313,
+    "ppl": 4.647650482761297,
+    "uncorrected_nats": 1.5363618193816357,
+    "mask_term_nats": 1.0385153543992502,
+    "draft_term_nats": 0.4978464649823855,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 6000,
+    "val_nelbo_bpc": 2.190506745569775,
+    "ppl": 4.564657914650083,
+    "uncorrected_nats": 1.5183435746892309,
+    "mask_term_nats": 1.0295549602732181,
+    "draft_term_nats": 0.48878861441601273,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 7000,
+    "val_nelbo_bpc": 2.173200099222195,
+    "ppl": 4.510227165643855,
+    "uncorrected_nats": 1.5063475215684576,
+    "mask_term_nats": 1.0234890928253406,
+    "draft_term_nats": 0.482858428743117,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 8000,
+    "val_nelbo_bpc": 2.158670317781114,
+    "ppl": 4.465031389953152,
+    "uncorrected_nats": 1.4962762445284206,
+    "mask_term_nats": 1.017650867713126,
+    "draft_term_nats": 0.4786253768152945,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 9000,
+    "val_nelbo_bpc": 2.1472477243231323,
+    "ppl": 4.4298189142555655,
+    "uncorrected_nats": 1.4883587060783379,
+    "mask_term_nats": 1.0120004918784806,
+    "draft_term_nats": 0.47635821419985713,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 10000,
+    "val_nelbo_bpc": 2.1367208783448848,
+    "ppl": 4.397613698123222,
+    "uncorrected_nats": 1.4810620524683267,
+    "mask_term_nats": 1.0074914485399198,
+    "draft_term_nats": 0.473570603928407,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   }
+  ],
+  "train_cfg": {
+   "model": {
+    "backbone": {
+     "vocab_size": 55,
+     "out_dim": 27,
+     "hidden_size": 384,
+     "cond_dim": 128,
+     "n_blocks": 6,
+     "n_heads": 6,
+     "mlp_ratio": 4,
+     "dropout": 0.0,
+     "extra_heads": {}
+    },
+    "num_classes": 27,
+    "draft_correct_prob": null,
+    "seq_len": 256,
+    "pad_id": null,
+    "time_conditioning": false,
+    "process": "copy",
+    "renoise_rate": 1,
+    "sampling_eps": 0.001,
+    "antithetic_sampling": true
+   },
+   "out_dir": "checkpoints/copy_sweep/copy_g1",
+   "data_dir": "../text8/data",
+   "seed": 0,
+   "device": "auto",
+   "amp": true,
+   "batch_size": 128,
+   "grad_accum": 1,
+   "max_steps": 10000,
+   "lr": 0.0005,
+   "lr_schedule": "constant",
+   "min_lr_ratio": 0.0,
+   "warmup_steps": 500,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "grad_clip": 1.0,
+   "ema_decay": 0.999,
+   "random_offset": true,
+   "log_every": 100,
+   "eval_every": 1000,
+   "save_every": 0,
+   "val_blocks": 256,
+   "val_seed": 0,
+   "val_mc": 1,
+   "eval_batch_size": 256,
+   "train_chars": null,
+   "final_eval_blocks": 4000,
+   "final_eval_mc": 1,
+   "smoke": false,
+   "dataset": "text8",
+   "train_examples": null,
+   "select_best": false
+  },
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "val_extra": {
+   "ppl": 4.263957473056272,
+   "uncorrected_nats": 1.450197713327943,
+   "mask_term_nats": 0.9876265469386977,
+   "draft_term_nats": 0.46257116638924534,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "test_extra": {
+   "ppl": 4.418083240753707,
+   "uncorrected_nats": 1.4857059460956021,
+   "mask_term_nats": 1.0087531708236108,
+   "draft_term_nats": 0.4769527752719912,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "kind": "draft_state",
+  "process": "copy",
+  "renoise_rate": 1,
+  "draft_kernel": "copy",
+  "p_correct": 0.037037037037037035,
+  "credit_nats_per_token": 0.0,
+  "note": "*_nelbo_bpc hold the corrected bound B in bits per non-pad token (LM1B: tokens, not characters); PPL and the term split are in *_extra."
+ },
+ "copy_g2/report.json": {
+  "smoke": false,
+  "dataset": "text8",
+  "weights": "ema",
+  "selection": "final_step",
+  "monitor_split": "val",
+  "selected_step": 10000,
+  "selection_val_nelbo_bpc": 2.1198990128485837,
+  "selection_val_blocks": 256,
+  "val_nelbo_bpc": 2.1177610519595036,
+  "val_blocks": 4000,
+  "test_nelbo_bpc": 2.164267172398183,
+  "test_blocks": 4000,
+  "nelbo_mc_per_block": 1,
+  "num_params": 12596635,
+  "history": [
+   {
+    "step": 1000,
+    "val_nelbo_bpc": 2.539992571776796,
+    "ppl": 5.815860124201291,
+    "uncorrected_nats": 1.7605886897702907,
+    "mask_term_nats": 0.8104137571885841,
+    "draft_term_nats": 0.9501749325817066,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 2000,
+    "val_nelbo_bpc": 2.3654720538662373,
+    "ppl": 5.153212387769144,
+    "uncorrected_nats": 1.6396202848307255,
+    "mask_term_nats": 0.7764392306301431,
+    "draft_term_nats": 0.8631810542005824,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 3000,
+    "val_nelbo_bpc": 2.292062197460655,
+    "ppl": 4.897556708487311,
+    "uncorrected_nats": 1.5887364498378855,
+    "mask_term_nats": 0.7605172139618815,
+    "draft_term_nats": 0.8282192358760041,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 4000,
+    "val_nelbo_bpc": 2.2384142354889303,
+    "ppl": 4.718781060043446,
+    "uncorrected_nats": 1.5515505162543974,
+    "mask_term_nats": 0.749443516035672,
+    "draft_term_nats": 0.8021070002187254,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 5000,
+    "val_nelbo_bpc": 2.2069742979841998,
+    "ppl": 4.617059415129385,
+    "uncorrected_nats": 1.5297580122160126,
+    "mask_term_nats": 0.7413746403536343,
+    "draft_term_nats": 0.7883833718623783,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 6000,
+    "val_nelbo_bpc": 2.1834390607789014,
+    "ppl": 4.542350588799129,
+    "uncorrected_nats": 1.5134446289033505,
+    "mask_term_nats": 0.736350801372678,
+    "draft_term_nats": 0.7770938275306725,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 7000,
+    "val_nelbo_bpc": 2.1660103741014463,
+    "ppl": 4.487806192829195,
+    "uncorrected_nats": 1.5013639838720099,
+    "mask_term_nats": 0.7309746098730119,
+    "draft_term_nats": 0.770389373998998,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 8000,
+    "val_nelbo_bpc": 2.148074977141945,
+    "ppl": 4.432359736071905,
+    "uncorrected_nats": 1.4889321140373082,
+    "mask_term_nats": 0.7264365967564983,
+    "draft_term_nats": 0.7624955172808098,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 9000,
+    "val_nelbo_bpc": 2.134245312313495,
+    "ppl": 4.390074164260508,
+    "uncorrected_nats": 1.479346120853379,
+    "mask_term_nats": 0.7230559726137353,
+    "draft_term_nats": 0.7562901482396435,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 10000,
+    "val_nelbo_bpc": 2.1198990128485837,
+    "ppl": 4.346635179516122,
+    "uncorrected_nats": 1.4694020238278072,
+    "mask_term_nats": 0.7198683523709015,
+    "draft_term_nats": 0.7495336714569056,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   }
+  ],
+  "train_cfg": {
+   "model": {
+    "backbone": {
+     "vocab_size": 55,
+     "out_dim": 27,
+     "hidden_size": 384,
+     "cond_dim": 128,
+     "n_blocks": 6,
+     "n_heads": 6,
+     "mlp_ratio": 4,
+     "dropout": 0.0,
+     "extra_heads": {}
+    },
+    "num_classes": 27,
+    "draft_correct_prob": null,
+    "seq_len": 256,
+    "pad_id": null,
+    "time_conditioning": false,
+    "process": "copy",
+    "renoise_rate": 2,
+    "sampling_eps": 0.001,
+    "antithetic_sampling": true
+   },
+   "out_dir": "checkpoints/copy_sweep/copy_g2",
+   "data_dir": "../text8/data",
+   "seed": 0,
+   "device": "auto",
+   "amp": true,
+   "batch_size": 128,
+   "grad_accum": 1,
+   "max_steps": 10000,
+   "lr": 0.0005,
+   "lr_schedule": "constant",
+   "min_lr_ratio": 0.0,
+   "warmup_steps": 500,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "grad_clip": 1.0,
+   "ema_decay": 0.999,
+   "random_offset": true,
+   "log_every": 100,
+   "eval_every": 1000,
+   "save_every": 0,
+   "val_blocks": 256,
+   "val_seed": 0,
+   "val_mc": 1,
+   "eval_batch_size": 256,
+   "train_chars": null,
+   "final_eval_blocks": 4000,
+   "final_eval_mc": 1,
+   "smoke": false,
+   "dataset": "text8",
+   "train_examples": null,
+   "select_best": false
+  },
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "val_extra": {
+   "ppl": 4.340198577567208,
+   "uncorrected_nats": 1.4679201022653938,
+   "mask_term_nats": 0.712272366052983,
+   "draft_term_nats": 0.7556477362124105,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "test_extra": {
+   "ppl": 4.482386872222981,
+   "uncorrected_nats": 1.5001556885262457,
+   "mask_term_nats": 0.7267451987342566,
+   "draft_term_nats": 0.773410489791989,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "kind": "draft_state",
+  "process": "copy",
+  "renoise_rate": 2,
+  "draft_kernel": "copy",
+  "p_correct": 0.037037037037037035,
+  "credit_nats_per_token": 0.0,
+  "note": "*_nelbo_bpc hold the corrected bound B in bits per non-pad token (LM1B: tokens, not characters); PPL and the term split are in *_extra."
+ },
+ "copy_g4/report.json": {
+  "smoke": false,
+  "dataset": "text8",
+  "weights": "ema",
+  "selection": "final_step",
+  "monitor_split": "val",
+  "selected_step": 10000,
+  "selection_val_nelbo_bpc": 2.1671752446670967,
+  "selection_val_blocks": 256,
+  "val_nelbo_bpc": 2.1966947170000637,
+  "val_blocks": 4000,
+  "test_nelbo_bpc": 2.237963441220396,
+  "test_blocks": 4000,
+  "nelbo_mc_per_block": 1,
+  "num_params": 12596635,
+  "history": [
+   {
+    "step": 1000,
+    "val_nelbo_bpc": 2.600648244025679,
+    "ppl": 6.065591096886333,
+    "uncorrected_nats": 1.8026319979745717,
+    "mask_term_nats": 0.46061341369716646,
+    "draft_term_nats": 1.3420185842774053,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 2000,
+    "val_nelbo_bpc": 2.413313949177038,
+    "ppl": 5.326965543707402,
+    "uncorrected_nats": 1.6727817596780508,
+    "mask_term_nats": 0.4413144037167022,
+    "draft_term_nats": 1.2314673559613485,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 3000,
+    "val_nelbo_bpc": 2.342399311176,
+    "ppl": 5.071453578000318,
+    "uncorrected_nats": 1.6236274782872022,
+    "mask_term_nats": 0.43309549874327646,
+    "draft_term_nats": 1.1905319795439258,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 4000,
+    "val_nelbo_bpc": 2.292201339446368,
+    "ppl": 4.898029080408681,
+    "uncorrected_nats": 1.5888328957129798,
+    "mask_term_nats": 0.42827901642958266,
+    "draft_term_nats": 1.1605538792833971,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 5000,
+    "val_nelbo_bpc": 2.2572644928151657,
+    "ppl": 4.780841222418235,
+    "uncorrected_nats": 1.5646165189729069,
+    "mask_term_nats": 0.4248434218056266,
+    "draft_term_nats": 1.1397730971672804,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 6000,
+    "val_nelbo_bpc": 2.2348158937441154,
+    "ppl": 4.707026234068236,
+    "uncorrected_nats": 1.5490563358192877,
+    "mask_term_nats": 0.4216642877105953,
+    "draft_term_nats": 1.1273920481086925,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 7000,
+    "val_nelbo_bpc": 2.2097902380396914,
+    "ppl": 4.626080073592779,
+    "uncorrected_nats": 1.5317098731261025,
+    "mask_term_nats": 0.4188499408499086,
+    "draft_term_nats": 1.1128599322761938,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 8000,
+    "val_nelbo_bpc": 2.1926418111408097,
+    "ppl": 4.571418220014878,
+    "uncorrected_nats": 1.5198234893701041,
+    "mask_term_nats": 0.41620320015742657,
+    "draft_term_nats": 1.1036202892126776,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 9000,
+    "val_nelbo_bpc": 2.178299403588754,
+    "ppl": 4.526197079010739,
+    "uncorrected_nats": 1.509882090012955,
+    "mask_term_nats": 0.41394802919264506,
+    "draft_term_nats": 1.0959340608203099,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   },
+   {
+    "step": 10000,
+    "val_nelbo_bpc": 2.1671752446670967,
+    "ppl": 4.491431230869859,
+    "uncorrected_nats": 1.5021714106203077,
+    "mask_term_nats": 0.41255737165764816,
+    "draft_term_nats": 1.0896140389626596,
+    "credit_nats": 0.0,
+    "tokens": 65536
+   }
+  ],
+  "train_cfg": {
+   "model": {
+    "backbone": {
+     "vocab_size": 55,
+     "out_dim": 27,
+     "hidden_size": 384,
+     "cond_dim": 128,
+     "n_blocks": 6,
+     "n_heads": 6,
+     "mlp_ratio": 4,
+     "dropout": 0.0,
+     "extra_heads": {}
+    },
+    "num_classes": 27,
+    "draft_correct_prob": null,
+    "seq_len": 256,
+    "pad_id": null,
+    "time_conditioning": false,
+    "process": "copy",
+    "renoise_rate": 4,
+    "sampling_eps": 0.001,
+    "antithetic_sampling": true
+   },
+   "out_dir": "checkpoints/copy_sweep/copy_g4",
+   "data_dir": "../text8/data",
+   "seed": 0,
+   "device": "auto",
+   "amp": true,
+   "batch_size": 128,
+   "grad_accum": 1,
+   "max_steps": 10000,
+   "lr": 0.0005,
+   "lr_schedule": "constant",
+   "min_lr_ratio": 0.0,
+   "warmup_steps": 500,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "grad_clip": 1.0,
+   "ema_decay": 0.999,
+   "random_offset": true,
+   "log_every": 100,
+   "eval_every": 1000,
+   "save_every": 0,
+   "val_blocks": 256,
+   "val_seed": 0,
+   "val_mc": 1,
+   "eval_batch_size": 256,
+   "train_chars": null,
+   "final_eval_blocks": 4000,
+   "final_eval_mc": 1,
+   "smoke": false,
+   "dataset": "text8",
+   "train_examples": null,
+   "select_best": false
+  },
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "val_extra": {
+   "ppl": 4.584278579185521,
+   "uncorrected_nats": 1.522632749639521,
+   "mask_term_nats": 0.41303437381365427,
+   "draft_term_nats": 1.109598375825867,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "test_extra": {
+   "ppl": 4.717306828074047,
+   "uncorrected_nats": 1.5512380494781501,
+   "mask_term_nats": 0.42141666209221185,
+   "draft_term_nats": 1.1298213873859384,
+   "credit_nats": 0.0,
+   "tokens": 1024000
+  },
+  "kind": "draft_state",
+  "process": "copy",
+  "renoise_rate": 4,
+  "draft_kernel": "copy",
+  "p_correct": 0.037037037037037035,
+  "credit_nats_per_token": 0.0,
+  "note": "*_nelbo_bpc hold the corrected bound B in bits per non-pad token (LM1B: tokens, not characters); PPL and the term split are in *_extra."
+ },
+ "mdlm/report.json": {
+  "smoke": false,
+  "dataset": "text8",
+  "weights": "ema",
+  "selection": "final_step",
+  "monitor_split": "val",
+  "selected_step": 10000,
+  "selection_val_nelbo_bpc": 1.9688000457639427,
+  "selection_val_blocks": 256,
+  "val_nelbo_bpc": 1.9754801555491517,
+  "val_blocks": 4000,
+  "test_nelbo_bpc": 2.0223382702797528,
+  "test_blocks": 4000,
+  "nelbo_mc_per_block": 1,
+  "num_params": 12586267,
+  "history": [
+   {
+    "step": 1000,
+    "val_nelbo_bpc": 2.420178844017558
+   },
+   {
+    "step": 2000,
+    "val_nelbo_bpc": 2.237168471378705
+   },
+   {
+    "step": 3000,
+    "val_nelbo_bpc": 2.159740483297078
+   },
+   {
+    "step": 4000,
+    "val_nelbo_bpc": 2.0986163121836445
+   },
+   {
+    "step": 5000,
+    "val_nelbo_bpc": 2.058367033060402
+   },
+   {
+    "step": 6000,
+    "val_nelbo_bpc": 2.0304249281033453
+   },
+   {
+    "step": 7000,
+    "val_nelbo_bpc": 2.009907025910975
+   },
+   {
+    "step": 8000,
+    "val_nelbo_bpc": 1.9949605438808158
+   },
+   {
+    "step": 9000,
+    "val_nelbo_bpc": 1.9822904993474022
+   },
+   {
+    "step": 10000,
+    "val_nelbo_bpc": 1.9688000457639427
+   }
+  ],
+  "train_cfg": {
+   "model": {
+    "backbone": {
+     "vocab_size": 28,
+     "out_dim": 27,
+     "hidden_size": 384,
+     "cond_dim": 128,
+     "n_blocks": 6,
+     "n_heads": 6,
+     "mlp_ratio": 4,
+     "dropout": 0.0,
+     "extra_heads": {}
+    },
+    "num_classes": 27,
+    "seq_len": 256,
+    "time_conditioning": false,
+    "noise_eps": 0.001,
+    "sampling_eps": 0.001,
+    "antithetic_sampling": true
+   },
+   "out_dir": "checkpoints/copy_sweep/mdlm",
+   "data_dir": "../text8/data",
+   "seed": 0,
+   "device": "auto",
+   "amp": true,
+   "batch_size": 128,
+   "grad_accum": 1,
+   "max_steps": 10000,
+   "lr": 0.0005,
+   "lr_schedule": "constant",
+   "min_lr_ratio": 0.0,
+   "warmup_steps": 500,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "grad_clip": 1.0,
+   "ema_decay": 0.999,
+   "random_offset": true,
+   "log_every": 100,
+   "eval_every": 1000,
+   "save_every": 0,
+   "val_blocks": 256,
+   "val_seed": 0,
+   "val_mc": 1,
+   "eval_batch_size": 256,
+   "train_chars": null,
+   "final_eval_blocks": 4000,
+   "final_eval_mc": 1,
+   "smoke": false,
+   "dataset": "text8",
+   "train_examples": null,
+   "select_best": false
+  },
+  "torch": "2.15.0+cu132",
+  "device": "cuda"
+ },
+ "/work/text8/checkpoints/evaluator_sweep/report.json": {
+  "smoke": false,
+  "selected_step": 8000,
+  "selection_val_bpc": 1.4082916924543543,
+  "selection_val_blocks": 1000,
+  "val_bpc": 1.4035492145828914,
+  "val_blocks": 2000,
+  "test_bpc": 1.4786739401023365,
+  "test_blocks": 2000,
+  "num_params": 19074587,
+  "history": [
+   {
+    "step": 2000,
+    "val_bpc": 1.5867959623769607
+   },
+   {
+    "step": 4000,
+    "val_bpc": 1.4827992128659844
+   },
+   {
+    "step": 6000,
+    "val_bpc": 1.428269849699933
+   },
+   {
+    "step": 8000,
+    "val_bpc": 1.4082916924543543
+   }
+  ],
+  "train_cfg": {
+   "model": {
+    "vocab_size": 27,
+    "seq_len": 256,
+    "n_layer": 6,
+    "n_head": 8,
+    "d_model": 512,
+    "dropout": 0.1
+   },
+   "out_dir": "checkpoints/evaluator_sweep",
+   "data_dir": "/work/text8/data",
+   "seed": 0,
+   "device": "auto",
+   "amp": true,
+   "batch_size": 256,
+   "max_steps": 8000,
+   "lr": 0.0006,
+   "min_lr_ratio": 0.05,
+   "warmup_steps": 500,
+   "weight_decay": 0.03,
+   "betas": [
+    0.9,
+    0.98
+   ],
+   "grad_clip": 1.0,
+   "log_every": 200,
+   "eval_every": 2000,
+   "val_blocks": 1000,
+   "eval_batch_size": 500,
+   "train_chars": null,
+   "final_eval_blocks": 2000,
+   "smoke": false
+  },
+  "torch": "2.15.0+cu132",
+  "device": "cuda"
+ }
+}
